@@ -1,0 +1,28 @@
+# Never commit keys, secrets or exported credentials
+customer-key.txt
+*customer-key*
+*.pem
+*.pfx
+*.p12
+*.key
+*.cer
+.env
+# Nexthink API credentials, if you script against the APIs
+*client_secret*
+nexthink-api*.json
+
+# Installers and packages
+*.msi
+*.intunewin
+*.pkg
+*.dmg
+
+# Logs that can contain install properties
+NexthinkCollector.log
+*.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

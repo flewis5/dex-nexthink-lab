@@ -1,0 +1,2 @@
+# Keep PowerShell scripts byte for byte (UTF-8 with BOM, CRLF line endings), as Nexthink asks
+*.ps1 -text
