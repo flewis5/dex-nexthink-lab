@@ -19,6 +19,9 @@ It is one self-contained web page: open `index.html` in a browser, host it on Gi
 | NQL lab | Eighteen checked tasks in four tracks, and a free query mode, against the simulated fleet. |
 | Value | Turns hours given back and tickets avoided into money, with the method shown. |
 | Missions | Fifty client briefs from Starter to Advanced across the simulator, the build, business scenarios, the console lab and the NQL lab, checked live, with hints and worked solutions, plus twenty fault tickets to diagnose. |
+| Troubleshooting | Six real faults on a simulated Nexthink estate of about 2,400 devices: an office that vanished after its move because the new firewall had no rule for Nexthink, low disk alerts sent to someone who had left, a scheduled remote action that dropped everyone's VPN at 11:00, a refresh report 460 laptops short of Intune, signed scripts broken by Git's line endings, and self-healing that stopped raising ServiceNow incidents after a secret was rotated. Read the logs, the settings, the network, who has access and the NQL and PowerShell output, pin the evidence, name the cause, then choose the fixes and watch the estate prove them. |
+| Videos | Videos that play inside the page, with chapters, captions, a transcript and an optional voice-over read by your device: seven explainers (what DEX is, how the Collector gets its data, NQL, the DEX score, remote actions, campaigns, workflows and alerts), a walkthrough of every console lab screen from its defaults to the safe answer, and a fix-it video for every fault ticket and troubleshooting case. |
+| Handbook | A searchable reference for Nexthink: consoles and addresses, an NQL cheat sheet, Collector settings, remote actions, campaigns, workflows and alerts, error messages and statuses, limits, playbooks and a glossary. One search also finds the matching tickets and cases. Copy it or download it as Markdown. |
 | Academy and Interview prep | Seven short modules with quizzes, a glossary, and twenty interview questions with model answers. |
 
 Names, offices, the hosting region, money and privacy law follow the country you pick: **UK** (London and Manchester, pounds, UK GDPR) or **US** (New York and Chicago, dollars). There is a background colour setting, and the page follows your device's light or dark mode.
@@ -41,6 +44,9 @@ src/
   calc.js                                   Collector command, rollout planner, scenarios, value, mission checks
   app.js, arch.js, basics.js, simview.js, buildview.js, scen.js, console.js, nqlview.js   the views
   styles.css, shell.html
+  xvideos.js, xhandbook.js, xtrouble.js, xcon.js, xstyles.css   the shared engines for the videos, handbook and troubleshooting lab
+  xlab.js                                   connects them to this lab
+  xexplain.js, xhb.js, xtrb.js, xcases.js   explainer videos, the handbook, the simulated estate and the six cases
 scripts/   real remote action scripts, Collector deployment and an NQL query library (see scripts/README.md)
 docs/      configuration process, remediation playbook, business scenarios, NQL cheat sheet, sources
 ```
@@ -57,7 +63,7 @@ docs/      configuration process, remediation playbook, business scenarios, NQL 
 
 ## Accuracy
 
-Product facts (Collector parameters, remote action rules, campaign and workflow behaviour, DEX score bands, NQL syntax) were checked against Nexthink's documentation on 8 December 2026: see [docs/sources.md](docs/sources.md). The DEX score in the lab is a simplified teaching model: Nexthink gives customers the exact computation on Nexthink Community. Nexthink sells on quote, so money figures in the Value tab are examples to replace with your own. Check the current documentation before you rely on a detail for a client.
+Product facts (Collector parameters, remote action rules, campaign and workflow behaviour, DEX score bands, NQL syntax) were checked against Nexthink's documentation on 8 December 2026: see [docs/sources.md](docs/sources.md). The handbook, videos and troubleshooting cases added on 23 December 2026 follow the same facts; the cases' logs and messages are simplified so they teach the method and the words to search for. The DEX score in the lab is a simplified teaching model: Nexthink gives customers the exact computation on Nexthink Community. Nexthink sells on quote, so money figures in the Value tab are examples to replace with your own. Check the current documentation before you rely on a detail for a client.
 
 ## Licence
 

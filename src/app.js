@@ -124,9 +124,11 @@ function progress() {
 }
 
 // ================= SHELL =================
-const TABS = [['start', 'Start here'], ['basics', 'DEX basics'], ['build', 'Build it'], ['sim', 'Simulator'], ['scen', 'Business scenarios'], ['console', 'Console lab'], ['nql', 'NQL lab'], ['value', 'Value'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
+const TABS = [['start', 'Start here'], ['basics', 'DEX basics'], ['build', 'Build it'], ['sim', 'Simulator'], ['scen', 'Business scenarios'], ['console', 'Console lab'], ['nql', 'NQL lab'], ['value', 'Value'], ['missions', 'Missions'], ['trouble', 'Troubleshooting'], ['videos', 'Videos'], ['handbook', 'Handbook'], ['academy', 'Academy'], ['interview', 'Interview prep']];
 const VIEWS = {};
 const after = [];
+// Extra handlers for the shared add-ons (videos, handbook, troubleshooting): each returns true when it handled the event.
+const ON_CHANGE = [], ON_INPUT = [], ON_KEY = [];
 const BGS = [['default', 'Default', '#ffffff'], ['sky', 'Sky', '#3b82f6'], ['mint', 'Mint', '#10b981'], ['sand', 'Sand', '#d4a017'], ['lilac', 'Lilac', '#8b5cf6'], ['rose', 'Rose', '#f43f5e'], ['slate', 'Slate', '#64748b']];
 const HEX = /^#[0-9a-f]{6}$/i;
 function applyBg() {
@@ -179,6 +181,9 @@ VIEWS.start = () => {
     ['nql', 'Learn NQL', 'Write real queries against the simulated fleet: each answer is checked.', anyNql],
     ['value', 'Prove the value', 'Turn hours saved and tickets avoided into ' + (C.cur === 'GBP' ? 'pounds' : 'dollars') + '.', S.done.value],
     ['missions', 'Take on missions', 'Fifty client briefs and twenty fault tickets.', Object.keys(S.missionsDone).length > 0],
+    ['trouble', 'Troubleshoot real faults', 'Six cases on a simulated Nexthink estate: read the logs, find the cause, fix it.', !!(S.trb && S.trb.c && Object.values(S.trb.c).some(x => x && x.done))],
+    ['videos', 'Watch the videos', 'Explainers, a walkthrough of every console screen, and a fix-it video for every fault.', !!(S.vid && Object.keys(S.vid.watched || {}).length)],
+    ['handbook', 'Keep the handbook open', 'NQL, Collector settings, remote actions, error messages and playbooks for Nexthink.', !!(S.done['handbook:all'] || S.done['handbook:nx'])],
     ['academy', 'Learn and revise', 'Seven short modules, quizzes and interview prep.', MODULES.some(modDone)]];
   return `<div class="page">
   <section class="hero">
@@ -383,10 +388,11 @@ function boot(data) {
     const el = e.target;
     if (el.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = el.value; applyBg(); save(); return; }
     if (el.dataset.b) { setPath(el.dataset.b, bindVal(el)); if (el.dataset.b.startsWith('build.')) S.done.built = S.done.built || Object.keys(S.build.done).length >= 10; if (textLike(el)) softRender(); else render(); return; }
+    if (ON_CHANGE.some(f => f(el, e))) return;
     simChange(el, e);
   });
-  document.addEventListener('input', e => { if (e.target.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = e.target.value; applyBg(); save(); return; } simInput(e.target, e); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); simKey(e); });
+  document.addEventListener('input', e => { if (e.target.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = e.target.value; applyBg(); save(); return; } if (ON_INPUT.some(f => f(e.target, e))) return; simInput(e.target, e); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); if (ON_KEY.some(f => f(e))) return; simKey(e); });
   window.addEventListener('hashchange', () => { const t = (location.hash || '').slice(1); if (TABS.some(x => x[0] === t) && t !== S.tab) { S.tab = t; render(); } });
   render();
 }

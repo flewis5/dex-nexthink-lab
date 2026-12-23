@@ -746,6 +746,322 @@ pre.mini{font-size:12px;padding:6px 8px;margin:2px 0 8px;white-space:pre-wrap}
 .flist code{font-size:12px;word-break:normal;overflow-wrap:anywhere}
 .f>span .qbtn{display:inline-grid;vertical-align:middle;margin-left:6px}
 .plansum{font:600 16px/1.45 var(--head);margin:10px 0 0}
+/* ---- shared add-on: handbook, troubleshooting lab and video tutorials (from the 8/24 Elite Cloud Admin Lab) ---- */
+:where(.xadd) .ic{width:1.15em;height:1.15em;vertical-align:-.2em}
+.small{font-size:13.5px;margin:0}
+.simres{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:12px;padding:14px;margin-top:14px;background:var(--card)}
+.simres.warn{border-left-color:var(--warn)}.simres.bad{border-left-color:var(--bad)}
+/* handbook */
+.hbsearch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:0 0 12px}
+.hbsearch .ic{width:20px;height:20px;color:var(--mute);flex:none}
+.hbsearch input{border:0;background:transparent;font-size:16px;min-height:40px;flex:1;box-shadow:none;outline:none;padding:0;color:var(--ink)}
+.hbsearch:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.hbnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.hbnav button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;min-height:34px;font:inherit;font-size:14px;cursor:pointer}
+.hbnav button small{color:var(--mute);font-size:12px}.hbnav button.on{background:var(--brand);border-color:var(--brand);color:#fff}.hbnav button.on small{color:#e6eefc}
+.hbt td{vertical-align:top}.hbt td:first-child{min-width:150px}
+.hbt td:nth-child(2){overflow-wrap:anywhere}
+.hbt a{word-break:break-all}
+.hbcode{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:13px;background:var(--bg2,rgba(127,127,127,.08));border-radius:6px;padding:2px 6px;overflow-wrap:anywhere;line-height:1.7}
+.hbcode{white-space:pre-wrap;display:inline-block}
+@media (max-width:600px){.hbt thead{display:none}.hbt tr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--line)}.hbt td{border:0;padding:2px 4px}.hbt td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}.hbt td:empty{display:none}}
+
+/* ===== Troubleshooting lab ===== */
+.trb-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.trb-cases{position:sticky;top:112px;max-height:calc(100vh - 128px);overflow:auto;padding:8px}
+.trb-cases h4{margin:12px 8px 4px;font:650 12px/1.2 var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.trb-cases h4:first-child{margin-top:4px}
+.trb-cases button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;border-radius:9px;padding:7px 8px;cursor:pointer;color:var(--ink);min-height:44px}
+.trb-cases button:hover{background:var(--card)}.trb-cases button.on{background:var(--infobg);box-shadow:inset 3px 0 0 var(--brand)}
+.trb-cases b{display:block;font-size:14px;font-weight:600;line-height:1.3}.trb-cases small{color:var(--mute);font-size:12.5px}
+.trb-cases .tick{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;margin-top:1px;background:var(--card)}
+.trb-cases .tick.ok{background:var(--ok);border-color:var(--ok);color:#fff}.trb-cases .tick .ic{width:13px;height:13px;stroke-width:2.6}
+.trb-pick{display:none}
+.trb-main{display:grid;gap:16px}.trb-main>.block{margin:0}
+.trb-ticket .bhead{align-items:flex-start;gap:10px}
+.trb-quote{font-size:16.5px;line-height:1.5;margin:10px 0 8px;padding:10px 14px;border-left:4px solid var(--acc);background:var(--card);border-radius:0 10px 10px 0}
+.trb-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trb-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.trb-steps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);font:700 13px/1 var(--head)}
+.trb-steps li.ok{border-color:var(--ok);background:var(--okbg)}.trb-steps li.ok .n{background:var(--ok);color:#fff}
+.trb-steps b{display:block;font-size:14px}.trb-steps small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+.trb-kit{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.trb-dev{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 14px;background:var(--term);color:var(--termink);font-size:13.5px}
+.trb-dev b{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13.5px}.trb-dev>span:last-child{opacity:.75}
+.trb-dots{display:inline-flex;gap:6px}.trb-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.trb-dots i+i{background:#febc2e}.trb-dots i+i+i{background:#28c840}
+.trb-tools{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line);background:var(--bg2);padding:0 6px}
+.trb-tools button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--mute);padding:11px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px;box-shadow:inset 0 -3px 0 transparent}
+.trb-tools button:hover{color:var(--ink)}.trb-tools button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--brand)}
+.trb-body{padding:12px}
+.trb-logs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.trb-files{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.trb-fg{flex-basis:100%;font:650 11.5px/1.2 var(--head);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:4px 2px 0}
+.trb-files button{display:inline-flex;gap:6px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:5px 10px;cursor:pointer;color:var(--ink);flex:0 0 auto;min-height:36px;white-space:nowrap}
+.trb-files button:hover{background:var(--bg2)}.trb-files button.on{background:var(--infobg);border-color:var(--brand2);box-shadow:inset 0 -2px 0 var(--brand)}
+.trb-files b{font:600 12.5px/1.3 var(--mono)}.trb-files small{color:var(--mute);font-size:11.5px}
+.trb-cm{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.trb-cmbar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:8px 10px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.trb-cmbar .mono{color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.trb-find{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.trb-q{display:flex;align-items:center;gap:6px;flex:1 1 240px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);min-height:40px}
+.trb-q input{border:0;background:transparent;outline:0;flex:1;min-width:0;min-height:38px;font-size:14px}
+.trb-q:focus-within{border-color:var(--brand2);box-shadow:0 0 0 3px var(--infobg)}
+.trb-q.big{max-width:520px;min-height:48px}.trb-q.big input{font:600 18px/1 var(--mono)}
+.trb-grid{max-height:440px;overflow:auto;font:12.5px/1.45 var(--mono)}
+.trb-gh,.trb-gr{display:grid;grid-template-columns:minmax(0,1fr) 140px 150px 84px;gap:0 10px}
+.trb-gh{position:sticky;top:0;background:var(--bg2);padding:5px 10px;font:600 12px/1.3 var(--head);color:var(--mute);border-bottom:1px solid var(--line);z-index:1}
+.trb-gr{width:100%;text-align:left;border:0;border-bottom:1px solid var(--grid);background:transparent;color:var(--ink);padding:4px 10px;cursor:pointer;font:inherit}
+.trb-gr:hover{background:var(--bg2)}
+.trb-gr.sev-e{background:var(--badbg);color:var(--bad)}.trb-gr.sev-w{background:var(--warnbg);color:var(--warn)}
+.trb-gr.on{background:var(--brand);color:#fff}.trb-gr.on mark{background:#ffd166;color:#111}
+.trb-gr.nw{box-shadow:inset 3px 0 0 var(--ok)}
+.trb-gr .trb-t{overflow-wrap:anywhere}.trb-gr .trb-c,.trb-gr .trb-d,.trb-gr .trb-th{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trb-gr .pill{font-family:var(--head);font-size:11px;padding:0 6px}
+.trb-reg{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.trb-addr{padding:7px 10px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:12.5px;overflow-wrap:anywhere}
+.trb-regbody{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:260px}
+.trb-tree{border-right:1px solid var(--line);overflow:auto;max-height:460px;padding:6px 0}
+.trb-tree button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:4px 8px 4px calc(8px + var(--d,0)*14px);cursor:pointer;font:12.5px/1.35 var(--mono);white-space:nowrap}
+.trb-tree button:hover{background:var(--bg2)}.trb-tree button.on{background:var(--brand);color:#fff}
+.trb-tree .ic{color:#d9a400}.trb-tree button.on .ic{color:#fff}
+.trb-vals{overflow:auto;max-height:460px}
+.trb-vh,.trb-vr{display:grid;grid-template-columns:minmax(150px,1fr) 104px minmax(0,1.6fr);gap:8px;padding:5px 10px;font-size:13px}
+.trb-vh{background:var(--bg2);border-bottom:1px solid var(--line);font-weight:600;color:var(--mute);font-size:12px}
+.trb-vr{border-bottom:1px solid var(--grid)}.trb-vr span{overflow-wrap:anywhere}.trb-vr span:first-child{overflow-wrap:normal;word-break:normal}
+.trb-svc,.trb-fl,.trb-kv{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.trb-sh,.trb-sr{display:grid;grid-template-columns:minmax(0,2fr) 110px minmax(0,1fr) 130px;gap:10px;padding:8px 12px;align-items:center}
+.trb-sh{background:var(--bg2);border-bottom:1px solid var(--line);font-weight:600;color:var(--mute);font-size:12px}
+.trb-sr,.trb-fr,.trb-kr{width:100%;text-align:left;border:0;border-bottom:1px solid var(--grid);background:transparent;color:var(--ink);cursor:pointer;font-size:13.5px}
+.trb-sr:hover,.trb-fr:hover,.trb-kr:hover{background:var(--bg2)}
+.trb-sr.on,.trb-fr.on,.trb-kr.on{background:var(--infobg);box-shadow:inset 3px 0 0 var(--brand)}
+.trb-sr b{display:block}.trb-sr small{color:var(--mute);font-size:12px}
+.trb-fr{display:flex;gap:9px;align-items:flex-start;padding:8px 12px}.trb-fr b{display:block;font-size:12.5px;overflow-wrap:anywhere;font-weight:600}.trb-fr small{color:var(--mute);font-size:12px}
+.trb-int{display:grid;gap:4px}
+.trb-intop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}.trb-intop .mono{color:var(--mute);font-size:12px}
+.trb-crumb{font-size:12.5px;color:var(--mute);margin:6px 2px 0}
+.trb-int h3{margin:4px 2px 6px}.trb-int h4{margin:12px 2px 6px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.trb-kr{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;padding:9px 12px}
+.trb-kr span:first-child{color:var(--mute)}.trb-kr span:last-child{overflow-wrap:anywhere;font-weight:500}
+.trb-kr.ch span:last-child{color:var(--ok)}
+.trb-codes{display:grid;gap:12px}
+.trb-res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2)}
+.trb-conv{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:6px}.trb-conv small{display:block;color:var(--mute);font-size:11.5px}.trb-conv b{font-size:15px}
+.trb-det{border-top:1px solid var(--line);padding:12px 14px;background:var(--bg2)}
+.trb-det.muted{font-size:13.5px}
+.trb-full{color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;max-height:280px;overflow:auto}
+.trb-work{align-items:start}.trb-work .panel{height:100%}
+.trb-fix{display:grid;gap:8px}
+.trb-fo{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);cursor:pointer}
+.trb-fo input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--brand)}
+.trb-fo.on{border-color:var(--brand2)}.trb-fo.ok{border-color:var(--ok);background:var(--okbg)}.trb-fo.bad{border-color:var(--bad);background:var(--badbg)}
+.trb-fo b{font-weight:600;font-size:14px}.trb-fo small{display:block;color:var(--mute);font-size:13px;margin-top:3px}.trb-fo .pill{font-size:11.5px;vertical-align:1px}
+.trb-closed{border-color:var(--ok);background:var(--okbg)}.trb-closed h2{display:flex;align-items:center;gap:8px;color:var(--ok)}
+.trb-guide h3{margin-top:14px}
+.trb-flow{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.trb-flow li{flex:1 1 110px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative}
+.trb-flow b{display:block;font-size:13.5px}.trb-flow small{color:var(--mute);font-size:12px}
+.trb-flow li.grs{border-color:var(--bad);background:var(--badbg)}
+@media (max-width:1100px){.trb-gh,.trb-gr{grid-template-columns:minmax(0,1fr) 120px 140px}.trb-gh span:last-child,.trb-gr .trb-th{display:none}}
+@media (max-width:900px){.trb-wrap{grid-template-columns:minmax(0,1fr)}.trb-cases{display:none}
+  .trb-pick{display:flex;flex-direction:column;gap:4px}.trb-pick select{min-height:44px;font-size:15px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg)}
+  .trb-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.trb-logs{grid-template-columns:minmax(0,1fr)}
+  .trb-files{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.trb-fg{display:none}
+  .trb-files{scroll-behavior:auto}
+  .trb-gh{display:none}.trb-gr{grid-template-columns:minmax(0,1fr);gap:1px}.trb-gr .trb-c{display:none}.trb-gr .trb-d{font-size:11px;order:-1}
+  .trb-regbody{grid-template-columns:minmax(0,1fr)}.trb-tree{border-right:0;border-bottom:1px solid var(--line);max-height:300px}
+  .trb-sh{display:none}.trb-sr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.trb-sr span:nth-child(3),.trb-sr span:nth-child(4){font-size:12px;color:var(--mute)}
+  .trb-kr{grid-template-columns:minmax(0,1fr);gap:2px}
+  .trb-vh{display:none}.trb-vr{grid-template-columns:minmax(0,1fr) auto}.trb-vr span:first-child{overflow-wrap:anywhere}.trb-vr span:last-child{grid-column:1/-1}
+  .trb-body{padding:8px}.trb-dev>span:last-child{display:none}}
+.b.on{background:var(--infobg);border-color:var(--brand2);color:var(--ink)}
+mark{background:#ffe48a;color:#111;border-radius:3px;padding:0 1px}
+.why.no{color:var(--bad)}
+.trb-gh,.trb-gr{grid-template-columns:120px minmax(0,1fr)}
+.trb-gr .trb-d{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trb-files button{flex-direction:column;align-items:flex-start;gap:0;white-space:normal;max-width:240px}
+.trb-files button .ic{display:none}
+.trb-files b{font:600 12.5px/1.3 var(--head)}
+.trb-cmbar span{color:var(--mute);font-size:12.5px}
+.trb-tbls{display:grid;gap:12px}
+.trb-tb{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.trb-tbh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
+.trb-tbh .ic{width:16px;height:16px;color:var(--mute)}
+.trb-rt{font-size:13px}.trb-rt th{white-space:nowrap}
+.trb-rt tbody tr{cursor:pointer}.trb-rt tbody tr:hover{background:var(--bg2)}
+.trb-rt tbody tr.on{background:var(--infobg);box-shadow:inset 3px 0 0 var(--brand)}
+.trb-rt tbody tr.ch td{color:var(--ok);font-weight:600}
+.trb-rt tbody tr:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.trb-doc{font:12.5px/1.55 var(--mono);max-height:420px;overflow:auto;padding:4px 0}
+.trb-dl,.trb-ol{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding:0 10px;cursor:pointer;min-height:20px}
+.trb-dl:hover{background:var(--bg2)}.trb-dl.on{background:var(--brand);color:#fff}
+.trb-shell{display:grid;gap:8px}.trb-shell>p{margin:0}
+.trb-cmds{display:grid;gap:4px}
+.trb-cmds button{display:flex;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 10px;cursor:pointer;color:var(--ink);min-height:40px;flex-wrap:wrap}
+.trb-cmds button .mono{font-size:12.5px;overflow-wrap:anywhere;flex:1 1 200px;min-width:0}
+.trb-cmds button.on{background:var(--infobg);border-color:var(--brand2);box-shadow:inset 3px 0 0 var(--brand)}
+.trb-cmds .ic{width:16px;height:16px;flex:none;margin-top:2px;color:var(--mute)}
+.trb-term{background:var(--term);color:var(--termink);border-radius:10px;padding:8px 0;font:12.5px/1.55 var(--mono);max-height:420px;overflow:auto}
+.trb-prompt{padding:0 10px 6px;overflow-wrap:anywhere;opacity:.9}.trb-prompt span{color:#7ee787}
+.trb-ol:hover{background:rgba(255,255,255,.08)}.trb-ol.on{background:#2f6fe4;color:#fff}
+.trb-codes .trb-res h3{margin:0 0 4px;font-size:15px}
+.trb-det .trb-kv{margin-top:6px}
+.trb-det .trb-kv .trb-kr{cursor:default}
+@media (max-width:720px){.trb-gh,.trb-gr{grid-template-columns:minmax(0,1fr)}.trb-gr .trb-d{font-size:11px}
+  .trb-rt thead{display:none}.trb-rt tr{display:grid;gap:2px;padding:6px 0;border-bottom:1px solid var(--line)}.trb-rt td{border:0;padding:2px 8px}.trb-rt td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+  .trb-files button{max-width:200px}}
+
+/* ===== Video tutorials ===== */
+.vwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.vplayer{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 24px rgba(15,23,42,.08)}
+.vstage{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg2);container-type:inline-size;container-name:vstage;outline:none}
+.vstage:focus-visible{box-shadow:inset 0 0 0 3px var(--brand)}
+.vs-content{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0}
+.vs-top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px;flex:none}
+.vs-url{margin-left:auto;color:var(--mute);font-family:var(--mono);font-size:12px}
+.vs-crumb{font-size:12px;color:var(--mute);padding:5px 12px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-body{display:grid;grid-template-columns:150px minmax(0,1fr) 200px;gap:10px;padding:8px 12px 74px;flex:1;min-height:0}
+.vs-body>*{min-height:0}
+.vs-nav span{display:block;padding:6px 9px;border-radius:8px;font-size:13px;color:var(--mute)}
+.vs-nav span.on{background:var(--infobg);color:var(--ink);font-weight:600}
+.vs-form{overflow:auto;scroll-behavior:smooth;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.vs-form h3{font-size:15px;margin:0 0 8px}
+.vf{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:4px 12px;padding:7px 8px;border-radius:8px;border:1.5px solid transparent;align-items:start;transition:background .3s,border-color .3s}
+.vf.on{border-color:var(--brand);background:var(--infobg)}
+.vf.on.good{border-color:var(--ok);background:var(--okbg)}
+.vl{font-size:13px;font-weight:600;line-height:1.35}
+.vctl{font-size:13px;display:flex;flex-wrap:wrap;gap:3px 10px;line-height:1.35;min-width:0}
+.vopt{display:flex;gap:6px;align-items:flex-start;width:100%}
+.vchk{display:inline-flex;flex:none;width:16px;height:16px;border:1.5px solid var(--mute);border-radius:4px;align-items:center;justify-content:center;font-size:11px;line-height:1;margin-top:1px}
+.vchk.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.vrad{flex:none;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--mute);display:inline-block;margin-top:1px;box-sizing:border-box}
+.vrad.on{border:5px solid var(--brand)}
+.vsel,.vtxt{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-width:62%;max-width:100%;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vtxt{justify-content:flex-start;gap:0}
+.vsel i{font-style:normal;color:var(--mute)}
+.vcaret{display:none;width:1.5px;height:1.05em;background:var(--ink);margin-left:1px;animation:vblink 1s steps(1) infinite}
+.vf.on .vcaret,.vs-quote .vcaret,.vs-term .vcaret{display:inline-block}
+@keyframes vblink{50%{opacity:0}}
+.vmsg{grid-column:1/-1;font-size:12px;font-weight:600}
+.vmsg.bad{color:var(--bad)}.vmsg.warn{color:var(--warn)}
+.vs-side{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;overflow:auto}
+.vs-side h4{margin:0 0 6px;font-size:13px}
+.vs-side ul{list-style:none;margin:0;padding:0}
+.vs-side li{position:relative;padding:4px 0 4px 20px;line-height:1.3}
+.vs-side li::before{position:absolute;left:0;top:4px;font-weight:700}
+.vs-side li.ok::before{content:'✓';color:var(--ok)}.vs-side li.part::before{content:'!';color:var(--warn)}.vs-side li.no::before{content:'✕';color:var(--bad)}
+.vs-kv{max-height:none;font-size:12.5px}
+.vs-btnrow{margin-top:10px;display:flex;justify-content:flex-end}
+.vs-btn{display:inline-block;padding:7px 16px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:13.5px}
+.vs-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.vs-log{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.vs-log li{padding:4px 0 4px 22px;position:relative;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.vs-log li::before{content:'✓';position:absolute;left:2px;color:var(--ok);font-weight:700}
+.vs-log li.show{opacity:1;transform:none}
+.vs-card{margin:22px auto 80px;width:min(720px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;box-shadow:0 8px 28px rgba(15,23,42,.10);animation:vfade .45s ease-out;max-height:calc(100% - 110px);overflow:auto}
+.vs-card h2{margin:4px 0 8px;font-size:24px}
+.vs-card small{color:var(--mute);font-weight:600;letter-spacing:.02em}
+.vs-briefcard p,.vs-why{font-size:15.5px;line-height:1.55}
+.vs-briefcard span.on,.vs-why span.on{background:var(--infobg);border-radius:4px;box-shadow:0 0 0 2px var(--infobg)}
+.vs-briefcard span.past,.vs-why span.past{color:var(--mute)}
+.vs-xtitle{text-align:center;margin-top:auto;margin-bottom:auto}
+.vs-xtitle h2{font-size:30px}
+.vs-end{text-align:center;margin-top:auto;margin-bottom:auto}
+.vs-quote{font-size:19px;line-height:1.5;font-style:italic}
+.vs-term{margin:14px 16px 80px;background:var(--term);color:var(--termink);border-radius:10px;flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0;animation:vfade .45s ease-out}
+.vs-termhead{padding:8px 12px;font-size:12px;opacity:.8;border-bottom:1px solid rgba(255,255,255,.12);font-weight:600}
+.vs-term pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13px;line-height:1.5;overflow:auto;background:none;color:inherit;border:0}
+.vs-term pre span[data-i]{opacity:0;transition:opacity .3s}
+.vs-term pre span.show{opacity:1}
+.vs-qcard h3{margin:0 0 6px;font-size:17px}
+.vs-qo{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;display:flex;gap:10px;font-size:14.5px;transition:opacity .4s,background .4s}
+.vs-qo b{flex:none;width:20px;color:var(--mute)}
+.vs-qo.right{border-color:var(--ok);background:var(--okbg)}
+.vs-qo.right b{color:var(--ok)}
+.vs-qo.dim{opacity:.42}
+.vs-think{height:5px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}
+.vs-think i{display:block;height:100%;width:0;background:var(--brand)}
+.vs-steps{padding-left:22px;font-size:15px;line-height:1.5}
+.vs-steps li{padding:3px 6px;border-radius:6px;margin:2px 0}
+.vs-steps li.on{background:var(--infobg)}
+.vs-steps li.past{color:var(--mute)}
+.vx{display:block;width:100%;flex:1;min-height:0;padding:10px 10px 76px;box-sizing:border-box}
+.vx-node rect{fill:var(--card);stroke:var(--line);stroke-width:2;transition:stroke .4s,stroke-width .4s}
+.vx-node.hi rect{stroke:var(--brand);stroke-width:5}
+.vx-node.ok rect{stroke:var(--ok);stroke-width:4}
+.vx-node.bad rect{stroke:var(--bad);stroke-width:4}
+.vx-node.hi.ok rect{stroke:var(--ok)}.vx-node.hi.bad rect{stroke:var(--bad)}
+.vx-node.fresh{animation:vfade .6s ease-out}
+.vx-l{font-size:25px;font-weight:700;fill:var(--ink)}
+.vx-s{font-size:19px;fill:var(--mute)}
+.vx-ic{fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vx-node.ok .vx-ic{stroke:var(--ok)}.vx-node.bad .vx-ic{stroke:var(--bad)}
+.vx-arr{stroke:var(--mute);stroke-width:3.5;fill:none}
+.vx-arr.fresh{stroke:var(--brand);stroke-dasharray:600;stroke-dashoffset:600;animation:vdraw 1s ease-out forwards}
+#vxm path{fill:var(--mute)}
+@keyframes vdraw{to{stroke-dashoffset:0}}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+.vs-cursor{position:absolute;top:0;left:0;width:24px;height:24px;pointer-events:none;z-index:5;transition:transform .75s cubic-bezier(.2,.7,.2,1),opacity .3s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5l14.5 7-6.8 2.3L9 18.8z' fill='white' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.vs-cursor.away{opacity:0}
+.vs-cursor.click::after{content:'';position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:3px solid var(--brand);animation:vclick .6s ease-out forwards}
+@keyframes vclick{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.vs-cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:90%;background:rgba(8,12,20,.88);color:#fff;font-size:16px;line-height:1.45;padding:8px 14px;border-radius:8px;text-align:center;z-index:6}
+.vs-cap:empty{display:none}
+.vs-big{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;background:rgba(8,12,20,.72);color:#fff;display:none;align-items:center;justify-content:center;z-index:7;cursor:pointer}
+.vs-big .ic{width:34px;height:34px;margin-left:4px}
+.vstage:not(.playing):not(.ended):not(.atend) .vs-big{display:flex}
+.vctrl{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.vbtn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+.vbtn[aria-pressed=true]{background:var(--infobg);border-color:var(--brand);color:var(--brand)}
+.vtime{font-variant-numeric:tabular-nums;font-size:13px;min-width:86px;text-align:center}
+.vbar{flex:1;min-width:140px;position:relative;display:flex;align-items:center}
+.vbar input{width:100%;accent-color:var(--brand);margin:0}
+.vbar i{position:absolute;top:50%;width:2px;height:12px;background:var(--mute);opacity:.6;transform:translate(-1px,-50%);pointer-events:none}
+#vspeed{height:38px;border-radius:8px;padding:0 6px;width:auto}
+.vside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.vchaps h3{font-size:14px;margin:8px 0 4px}
+.vchaps button{display:flex;gap:8px;width:100%;text-align:left;padding:6px 8px;border-radius:8px;background:none;border:0;color:inherit;font-size:14px;cursor:pointer;line-height:1.35}
+.vchaps button span{font-variant-numeric:tabular-nums;color:var(--mute);min-width:36px}
+.vchaps button.on{background:var(--infobg);font-weight:600}
+.vtrans{margin-top:14px}
+.vtrans summary{cursor:pointer;font-weight:600}
+.vtrans ol{list-style:none;padding:0;margin:8px 0 0;font-size:14.5px;line-height:1.5}
+.vtrans li{padding:4px 6px;border-radius:6px}
+.vtrans li.on{background:var(--infobg)}
+.vtrans .linkb{font-variant-numeric:tabular-nums;margin-right:6px}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vchip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg);color:var(--ink);font-size:13.5px;cursor:pointer}
+.vchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.vcard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;color:inherit}
+.vcard.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.vthumb{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;background-color:#4f46e5;background-image:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.32))}
+.vthumb.fix{background-color:#c2410c}
+.vthumb.p-az{background-color:var(--azure)}.vthumb.p-gcp{background-color:var(--gcp)}.vthumb.p-aws{background-color:var(--aws)}.vthumb.p-entra{background-color:var(--entra,var(--brand))}.vthumb.p-azure{background-color:var(--azure)}.vthumb.p-brand{background-color:var(--brand)}.vthumb.p-acc{background-color:var(--acc)}.vthumb.p-nx{background-color:var(--brand)}.vthumb.p-intune{background-color:var(--info)}.vthumb.p-citrix{background-color:var(--acc)}
+.vthumb .ic{width:38px;height:38px;stroke-width:1.6}
+.vthumb em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.66);color:#fff;font-style:normal;font-size:12px;padding:2px 6px;border-radius:4px;font-variant-numeric:tabular-nums}
+.vseen{position:absolute;left:8px;top:8px;background:rgba(21,128,61,.92);font-size:11.5px;padding:2px 7px;border-radius:4px}
+.vct{padding:9px 12px 11px;display:flex;flex-direction:column;gap:3px}
+.vct b{font-size:14.5px;line-height:1.3}
+.vct small{color:var(--mute)}
+.pdot.fixdot{background:var(--bad)}
+.vplayer:fullscreen{display:flex;flex-direction:column;background:var(--bg);border-radius:0}
+.vplayer:fullscreen .vstage{flex:1;aspect-ratio:auto}
+@container vstage (max-width:760px){
+  .vs-nav,.vs-side{display:none}
+  .vs-body{grid-template-columns:minmax(0,1fr);padding:6px 8px 86px}
+  .vf{grid-template-columns:minmax(0,1fr)}
+  .vs-cap{font-size:14.5px;max-width:94%;bottom:8px;padding:7px 10px}
+  .vs-card{padding:14px 16px;margin:12px auto 92px}
+  .vs-card h2{font-size:20px}
+  .vs-url{display:none}
+  .vs-term{margin:10px 8px 92px}
+}
+@media (max-width:980px){.vwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.vstage{aspect-ratio:auto;height:480px}.vtime{min-width:0;font-size:12px}.vbar{order:9;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.vs-cursor{transition:none}.vx-arr.fresh{animation:none;stroke-dasharray:none}.vs-card,.vs-term,.vx-node.fresh{animation:none}}
+
+.vopt.vli{display:block;font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--bg)}
 :root{--build-ref:"0772fdc835d9"}
 </style>
 </head>
@@ -2088,9 +2404,11 @@ function progress() {
 }
 
 // ================= SHELL =================
-const TABS = [['start', 'Start here'], ['basics', 'DEX basics'], ['build', 'Build it'], ['sim', 'Simulator'], ['scen', 'Business scenarios'], ['console', 'Console lab'], ['nql', 'NQL lab'], ['value', 'Value'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
+const TABS = [['start', 'Start here'], ['basics', 'DEX basics'], ['build', 'Build it'], ['sim', 'Simulator'], ['scen', 'Business scenarios'], ['console', 'Console lab'], ['nql', 'NQL lab'], ['value', 'Value'], ['missions', 'Missions'], ['trouble', 'Troubleshooting'], ['videos', 'Videos'], ['handbook', 'Handbook'], ['academy', 'Academy'], ['interview', 'Interview prep']];
 const VIEWS = {};
 const after = [];
+// Extra handlers for the shared add-ons (videos, handbook, troubleshooting): each returns true when it handled the event.
+const ON_CHANGE = [], ON_INPUT = [], ON_KEY = [];
 const BGS = [['default', 'Default', '#ffffff'], ['sky', 'Sky', '#3b82f6'], ['mint', 'Mint', '#10b981'], ['sand', 'Sand', '#d4a017'], ['lilac', 'Lilac', '#8b5cf6'], ['rose', 'Rose', '#f43f5e'], ['slate', 'Slate', '#64748b']];
 const HEX = /^#[0-9a-f]{6}$/i;
 function applyBg() {
@@ -2143,6 +2461,9 @@ VIEWS.start = () => {
     ['nql', 'Learn NQL', 'Write real queries against the simulated fleet: each answer is checked.', anyNql],
     ['value', 'Prove the value', 'Turn hours saved and tickets avoided into ' + (C.cur === 'GBP' ? 'pounds' : 'dollars') + '.', S.done.value],
     ['missions', 'Take on missions', 'Fifty client briefs and twenty fault tickets.', Object.keys(S.missionsDone).length > 0],
+    ['trouble', 'Troubleshoot real faults', 'Six cases on a simulated Nexthink estate: read the logs, find the cause, fix it.', !!(S.trb && S.trb.c && Object.values(S.trb.c).some(x => x && x.done))],
+    ['videos', 'Watch the videos', 'Explainers, a walkthrough of every console screen, and a fix-it video for every fault.', !!(S.vid && Object.keys(S.vid.watched || {}).length)],
+    ['handbook', 'Keep the handbook open', 'NQL, Collector settings, remote actions, error messages and playbooks for Nexthink.', !!(S.done['handbook:all'] || S.done['handbook:nx'])],
     ['academy', 'Learn and revise', 'Seven short modules, quizzes and interview prep.', MODULES.some(modDone)]];
   return `<div class="page">
   <section class="hero">
@@ -2347,10 +2668,11 @@ function boot(data) {
     const el = e.target;
     if (el.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = el.value; applyBg(); save(); return; }
     if (el.dataset.b) { setPath(el.dataset.b, bindVal(el)); if (el.dataset.b.startsWith('build.')) S.done.built = S.done.built || Object.keys(S.build.done).length >= 10; if (textLike(el)) softRender(); else render(); return; }
+    if (ON_CHANGE.some(f => f(el, e))) return;
     simChange(el, e);
   });
-  document.addEventListener('input', e => { if (e.target.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = e.target.value; applyBg(); save(); return; } simInput(e.target, e); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); simKey(e); });
+  document.addEventListener('input', e => { if (e.target.id === 'bgPick') { S.bg = 'custom'; S.bgCustom = e.target.value; applyBg(); save(); return; } if (ON_INPUT.some(f => f(e.target, e))) return; simInput(e.target, e); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); if (ON_KEY.some(f => f(e))) return; simKey(e); });
   window.addEventListener('hashchange', () => { const t = (location.hash || '').slice(1); if (TABS.some(x => x[0] === t) && t !== S.tab) { S.tab = t; render(); } });
   render();
 }
@@ -3034,6 +3356,1280 @@ function simKey(e) {
   const el = e.target; if (!el) return;
   if ((el.id === 'nqlIn' || el.id === 'nqlFree') && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (el.id === 'nqlIn') ACT.nqlRun(); else ACT.nqlRunFree(); }
 }
+// ---- xexplain.js ----
+// The explainer videos: each is a diagram that builds up one idea at a time, with captions.
+// nodes are id: [x, y, label, sub, icon] on a 1000 x 560 stage; each beat has a caption c, nodes to show s,
+// arrows a, highlights h, and nodes marked ok or bad. Labels stay plain text; captions can use country words.
+const DEX_EXPLAINERS = [
+  { id: 'dex', area: 'basics', level: 'Starter', mods: ['m1'], title: 'What DEX is, and why it matters', desc: 'Measuring how well devices and apps work for people, asking them, and acting on both.',
+    nodes: { emp: [170, 95, 'Employees', 'On their devices, all day', 'users'], data: [500, 95, 'Device data', 'Crashes, boots, Wi-Fi, logons', 'laptop'], feel: [830, 95, 'Sentiment', 'What people say', 'chat'],
+      score: [830, 280, 'DEX score', 'One number, 0 to 100', 'eye'], act: [500, 280, 'Act', 'Fix, inform, automate', 'bolt'], desk: [170, 280, 'Service desk', 'Fewer calls', 'check'], measure: [500, 465, 'Prove it', 'Before and after', 'value'] },
+    beats: [
+      { c: 'Digital employee experience, or DEX, is how well people\'s devices and apps work for them, day to day. Most problems never become a ticket: people just live with them.', s: ['emp'], h: ['emp'] },
+      { c: 'Nexthink measures it on the devices themselves: app crashes, slow boots and logons, weak Wi-Fi, poor calls and full disks, for every device, all the time.', s: ['data'], a: [['emp', 'data']], h: ['data'] },
+      { c: 'It also asks people, with short campaigns, because how work feels matters as much as what the numbers say.', s: ['feel'], a: [['emp', 'feel']], h: ['feel'] },
+      { c: 'Both feed the DEX score, from 0 to 100, which shows where experience is worst and what drags it down.', s: ['score'], a: [['data', 'score'], ['feel', 'score']], h: ['score'] },
+      { c: 'Then you act: a remote action fixes devices, a campaign tells people what is happening, and a workflow does both by itself.', s: ['act'], a: [['score', 'act']], h: ['act'] },
+      { c: 'The service desk gets fewer calls, and people get time back. Measure before and after, so you can prove the value.', s: ['desk', 'measure'], a: [['act', 'desk'], ['act', 'measure']], ok: ['desk', 'measure'] }] },
+  { id: 'collect', area: 'collector', level: 'Starter', mods: ['m2'], title: 'How the Collector gets its data to Nexthink', desc: 'The agent, its three mandatory settings, Intune, Macs and the browser extension.',
+    nodes: { dev: [170, 95, 'Device', 'Windows or macOS', 'laptop'], col: [500, 95, 'Collector', 'A light agent', 'build'], inst: [830, 95, 'Your instance', 'In Nexthink\'s cloud', 'cloud'],
+      key: [830, 280, 'Install settings', 'DRV_IP, CRD_PORT, CRD_KEY', 'key'], ext: [500, 280, 'Browser extension', 'For web apps', 'eye'], intune: [170, 280, 'Intune', 'Deploys it as a Win32 app', 'shield'], fda: [500, 465, 'Mac permissions', 'Full Disk Access first', 'check'] },
+    beats: [
+      { c: 'The Collector is a light agent on each Windows PC and Mac. It watches what happens on the device: apps, crashes, boots, logons, the network and more.', s: ['dev', 'col'], a: [['dev', 'col']], h: ['col'] },
+      { c: 'It connects out to your Nexthink instance on TCP 443. Nothing ever connects in to the device.', s: ['inst'], a: [['col', 'inst']], h: ['inst'] },
+      { c: 'Three install settings are mandatory: DRV_IP, the address of your instance, CRD_PORT, which is 443, and CRD_KEY, your customer key. Without the key it cannot join your instance.', s: ['key'], a: [['key', 'col']], h: ['key'] },
+      { c: 'Most companies deploy it with Intune as a Win32 app, with those settings in the install command.', s: ['intune'], a: [['intune', 'col']], h: ['intune'] },
+      { c: 'On Macs, give the Collector Full Disk Access with a profile before you install it, or it cannot collect fully or run remote actions.', s: ['fda'], h: ['fda'] },
+      { c: 'Web apps need the browser extension too, installed with the Collector or by an Edge and Chrome policy. Then every part of the day is covered.', s: ['ext'], a: [['ext', 'col']], ok: ['col', 'ext'] }] },
+  { id: 'nql', area: 'nql', level: 'Starter', mods: ['m3'], title: 'NQL in one picture', desc: 'Tables, time frames, where, with and compute, summarize, and what to do with the answer.',
+    nodes: { tbl: [170, 95, 'A table', 'devices, users, events', 'nql'], time: [500, 95, 'A time frame', 'during past 7d', 'clock'], where: [830, 95, 'where', 'Keep matching rows', 'eye'],
+      with: [830, 280, 'with and compute', 'One value per device', 'flow'], sum: [500, 280, 'summarize', 'Totals by group', 'value'], sort: [170, 280, 'sort and limit', 'The top of the list', 'arrow'], answer: [500, 465, 'An answer', 'Saved and reused', 'check'] },
+    beats: [
+      { c: 'Every NQL query starts with a table: objects such as devices and users, or events such as execution.crashes.', s: ['tbl'], h: ['tbl'] },
+      { c: 'Events need a time frame. during past 7d means the last seven days from now, so on a Monday, past 1d does not reach Friday.', s: ['time'], a: [['tbl', 'time']], h: ['time'] },
+      { c: 'Each step after a pipe narrows or shapes the result: where keeps the rows that match, such as binary.name == "outlook.exe".', s: ['where'], a: [['time', 'where']], h: ['where'] },
+      { c: 'with joins events to objects, and compute turns them into one value per device, such as average free disk space over the week.', s: ['with'], a: [['where', 'with']], h: ['with'] },
+      { c: 'summarize gives totals by group, such as crashes by app, and sort and limit give you the top ten.', s: ['sum', 'sort'], a: [['with', 'sum'], ['sum', 'sort']], h: ['sum'] },
+      { c: 'Save the query, then use it in a dashboard, as a remote action\'s target or as a workflow\'s trigger.', s: ['answer'], a: [['sort', 'answer']], ok: ['answer'] }] },
+  { id: 'score', area: 'score', level: 'Intermediate', mods: ['m4'], title: 'The DEX score', desc: 'Technology and sentiment, thresholds, the score tree, score impact, and why thresholds matter.',
+    nodes: { hard: [170, 95, 'Technology', 'Measured on devices', 'laptop'], soft: [500, 95, 'Sentiment', 'What people say', 'chat'], thr: [830, 95, 'Thresholds', 'Good or frustrating', 'key'],
+      node: [830, 280, 'The score tree', 'From measures to areas', 'flow'], score: [500, 280, 'DEX score', '0 to 100', 'value'], impact: [170, 280, 'Score impact', 'Points lost to each part', 'alert'], fix: [500, 465, 'Fix the biggest', 'Then measure again', 'check'] },
+    beats: [
+      { c: 'The DEX score combines two kinds of evidence: technology measured on the devices, and sentiment, which is what people tell you.', s: ['hard', 'soft'], h: ['hard', 'soft'] },
+      { c: 'Each measure has thresholds that decide when it counts as good and when it counts as frustrating, such as how long a logon may take.', s: ['thr'], a: [['hard', 'thr']], h: ['thr'] },
+      { c: 'The measures roll up through a tree, from things like boot time and app crashes to wider areas, and then to one score from 0 to 100.', s: ['node', 'score'], a: [['thr', 'node'], ['node', 'score']], h: ['score'] },
+      { c: 'Score impact shows how many points each part costs you, so you know where to start.', s: ['impact'], a: [['score', 'impact']], h: ['impact'] },
+      { c: 'Changing a threshold changes the score without changing anyone\'s day. Change thresholds only with a reason, and write down when.', s: [], bad: ['thr'] },
+      { c: 'Fix the part with the biggest impact first, then watch the score and the tickets to prove it worked.', s: ['fix'], a: [['impact', 'fix']], ok: ['fix'] }] },
+  { id: 'ra', area: 'ra', level: 'Intermediate', mods: ['m5'], title: 'Remote actions, done safely', desc: 'Signed scripts, who they run as, targeting with NQL, a pilot first, and outputs you can report on.',
+    nodes: { need: [170, 95, 'A known fault', 'Found with NQL', 'nql'], script: [500, 95, 'A script', 'PowerShell or bash', 'build'], sign: [830, 95, 'Signed', 'By a trusted publisher', 'key'],
+      target: [830, 280, 'Targeting', 'An NQL query', 'eye'], pilot: [500, 280, 'Pilot first', 'A small group', 'users'], run: [170, 280, 'Run as', 'Local system or the user', 'shield'], out: [500, 465, 'Outputs', 'Results back in NQL', 'check'] },
+    beats: [
+      { c: 'A remote action runs a script on devices to fix or check something, without anyone visiting the desk.', s: ['need', 'script'], a: [['need', 'script']], h: ['script'] },
+      { c: 'Scripts must be signed by Nexthink or by a publisher the devices trust. The default execution policy refuses anything else, and so should you.', s: ['sign'], a: [['script', 'sign']], h: ['sign'] },
+      { c: 'An action runs as local system by default, which can change system settings, or as the signed-in user for things in their profile.', s: ['run'], h: ['run'] },
+      { c: 'Choose the devices with an NQL query, so the action only reaches devices that really have the problem.', s: ['target'], a: [['sign', 'target']], h: ['target'] },
+      { c: 'Try it on a small pilot group first, and read the results before you widen it.', s: ['pilot'], a: [['target', 'pilot']], h: ['pilot'] },
+      { c: 'Declare outputs and write them from the script, so the results come back into NQL and dashboards, not only into a log.', s: ['out'], a: [['pilot', 'out']], ok: ['out'] }] },
+  { id: 'camp', area: 'camp', level: 'Starter', mods: ['m5'], title: 'Campaigns people actually answer', desc: 'Targeting, short questions, Do Not Disturb, when to use urgent, and linking answers to action.',
+    nodes: { who: [170, 95, 'The right people', 'Targeted with NQL', 'users'], ask: [500, 95, 'Short questions', 'One to three', 'chat'], dnd: [830, 95, 'Do Not Disturb', 'Respected unless urgent', 'bell'],
+      urgent: [830, 280, 'Urgent', 'Interrupts: use rarely', 'alert'], when: [500, 280, 'The right time', 'Not every day', 'clock'], link: [170, 280, 'Linked to action', 'A workflow', 'bolt'], resp: [500, 465, 'Answers', 'In NQL and dashboards', 'check'] },
+    beats: [
+      { c: 'A campaign shows people a short message or question on their device. Target it with NQL, so it only reaches the people it is about.', s: ['who'], h: ['who'] },
+      { c: 'Keep it short: one to three questions, in plain words, with a clear reason for asking.', s: ['ask'], a: [['who', 'ask']], h: ['ask'] },
+      { c: 'Campaigns that are not urgent wait while people present, share their screen or are in a call, so they do not interrupt. They appear later.', s: ['dnd'], a: [['ask', 'dnd']], h: ['dnd'] },
+      { c: 'Urgent campaigns interrupt. Save them for things that really are urgent, or people learn to ignore them.', s: ['urgent'], h: ['urgent'] },
+      { c: 'Send it at a sensible time, and do not send the same people a campaign every day.', s: ['when'], a: [['when', 'ask']], h: ['when'] },
+      { c: 'Link it to action: a workflow can ask first and then run a fix, and the answers come back for reporting.', s: ['link', 'resp'], a: [['link', 'resp']], ok: ['resp'] }] },
+  { id: 'flow', area: 'flow', level: 'Intermediate', mods: ['m6'], title: 'Workflows and alerts without the noise', desc: 'Triggers, thinklets, asking first, a fallback for every exit, and alerts that mean action.',
+    nodes: { trig: [170, 95, 'A trigger', 'Event, schedule or monitor', 'bell'], cond: [500, 95, 'Conditions', 'Only the right devices', 'eye'], ask: [830, 95, 'Ask first', 'A campaign thinklet', 'chat'],
+      fix: [830, 280, 'Fix', 'A remote action thinklet', 'bolt'], ticket: [500, 280, 'Fallback', 'A ServiceNow ticket', 'flow'], mon: [170, 280, 'Monitors', 'A rise across devices', 'alert'], team: [500, 465, 'The owning team', 'Not everyone', 'users'] },
+    beats: [
+      { c: 'A workflow chains steps, called thinklets, that run by themselves. It starts from a trigger, such as an event, a schedule or a monitor.', s: ['trig'], h: ['trig'] },
+      { c: 'Conditions keep it to the devices that need it, and a campaign thinklet can ask the person before anything disruptive happens.', s: ['cond', 'ask'], a: [['trig', 'cond'], ['cond', 'ask']], h: ['ask'] },
+      { c: 'Then a remote action thinklet fixes the device. Every exit needs a path: if the person never answers, a fallback such as a ticket keeps the case moving.', s: ['fix', 'ticket'], a: [['ask', 'fix'], ['ask', 'ticket']], h: ['ticket'] },
+      { c: 'Monitors watch for trouble across many devices. One crash on one device is normal; a rise across many devices is a signal.', s: ['mon'], h: ['mon'] },
+      { c: 'Send alerts to the team that owns the app or service, with a threshold that means action, or people learn to ignore every alert.', s: ['team'], a: [['mon', 'team']], ok: ['team'] }] }
+];
+// ---- xhb.js ----
+// The Nexthink handbook. Sections: consoles, NQL, Collector settings, remote actions, campaigns, workflows and
+// alerts, error messages (the troubleshooting lab's error lookup reads this one), limits, playbooks and a glossary.
+// Names follow the lab: change them to yours.
+const DEX_HB = {
+  nx: [
+    { id: 'portals', t: 'Consoles and addresses', intro: 'Where each job is done. Your instance\'s address comes from your Nexthink onboarding.', cols: ['Console', 'Address', 'What you do there'],
+      rows: [['Nexthink web interface', 'https://contoso.<region>.nexthink.cloud', 'Investigations, dashboards, Device View, remote actions, campaigns, workflows and alerts.'],
+        ['Nexthink Library', 'In the web interface: Nexthink Library', 'Ready-made remote actions, campaigns, workflows and dashboards to install and adapt.'],
+        ['Nexthink API', 'https://contoso.api.<region>.nexthink.cloud', 'Run remote actions and queries from other tools, with API credentials.'],
+        ['Microsoft Intune admin centre', 'https://intune.microsoft.com', 'Deploy the Collector as a Win32 app, and the Mac permissions profile.'],
+        ['Documentation', 'https://docs.nexthink.com', 'Official guides, NQL reference and Collector settings.']] },
+    { id: 'nql', code: 1, t: 'NQL cheat sheet', intro: 'Queries for the questions that come up every week. Run them in Investigations.', cols: ['Question', 'Query'],
+      rows: [['How many devices reported this week?', 'devices during past 7d\n| summarize devices = count() by operating_system.platform'],
+        ['Which apps crash most?', 'execution.crashes during past 7d\n| summarize crashes = number_of_crashes.sum() by binary.name\n| sort crashes desc\n| limit 10'],
+        ['Which devices are low on disk?', 'devices\n| with device_performance.events during past 7d\n| compute free_space = system_drive_free_space.avg()\n| where free_space < 10GB\n| list name, free_space'],
+        ['Whose logons are slow?', 'session.logins during past 7d\n| where time_until_desktop_is_ready > 60s\n| list device.name, user.name, time_until_desktop_is_ready'],
+        ['Which devices have not restarted for a week?', 'devices during past 7d\n| where boot.days_since_last_full_boot > 7\n| list name, boot.days_since_last_full_boot\n| sort boot.days_since_last_full_boot desc'],
+        ['Where is Wi-Fi weak?', 'connectivity.events during past 7d\n| where wifi.signal_strength < -70\n| summarize devices = device.count() by device.location.site'],
+        ['Which remote action runs failed?', 'remote_action.executions during past 7d\n| where status == failure\n| list device.name, status_details'],
+        ['Who has the lowest DEX score?', 'dex.scores during past 24h\n| sort value asc\n| limit 10\n| list user.name, value']] },
+    { id: 'collector', t: 'Collector settings', intro: 'The install settings and the things to have in place first.', cols: ['Setting', 'Value', 'Why'],
+      rows: [['DRV_IP', 'contoso.<region>.nexthink.cloud', 'The address of your instance. Mandatory.'],
+        ['CRD_PORT', '443', 'The Collector connects out on TCP 443. Mandatory.'],
+        ['CRD_KEY', 'Your customer key, from Administration: Collector configuration', 'Without it the Collector cannot join your instance. Mandatory.'],
+        ['INSTALL_BROWSER_EXTENSION', 'enable', 'Installs the browser extension for web app experience.'],
+        ['RA_EXECUTION_POLICY', 'signed_trusted_or_nexthink (the default)', 'Runs only scripts signed by Nexthink or by a publisher the device trusts.'],
+        ['REBOOT', 'ReallySuppress', 'The Collector does not need a restart to start reporting.'],
+        ['On Macs', 'A Full Disk Access profile, assigned before the install', 'Without it the Collector cannot collect fully or run remote actions.'],
+        ['Network', 'Outbound TCP 443 from every site to your instance', 'A new site\'s firewall or proxy must allow it, or the site goes quiet.']] },
+    { id: 'ra', t: 'Remote actions', intro: 'What to set, and what each result means.', cols: ['Topic', 'Setting or value', 'Notes'],
+      rows: [['Signing', 'Signed by your code-signing certificate, trusted on every device', 'Sign after the last edit: any change breaks the signature.'],
+        ['Run as', 'Local system (the default), or the interactive user', 'System folders and services need local system; things in a user\'s profile need the user.'],
+        ['Outputs', 'Declare them, then write them with [Nxt]::WriteOutputString and the other Nxt methods', 'Write-Output only reaches the log, not Nexthink.'],
+        ['Targeting', 'An NQL query, tried on a pilot group first', 'Never "all devices" for anything that disrupts people.'],
+        ['Expiry', 'Long enough for devices that are off, such as over a weekend', 'Devices that stay offline past the expiry never run it.'],
+        ['Locally scheduled actions', 'Collector 24.4 or later', 'Older Collectors show status old_collector.'],
+        ['App control (WDAC or AppLocker)', 'Trust your signing certificate in the policy', 'Otherwise PowerShell runs in Constrained Language Mode and scripts fail.']] },
+    { id: 'camp', t: 'Campaigns', intro: 'How to get answers without annoying people.', cols: ['Topic', 'Do this', 'Why'],
+      rows: [['Urgency', 'Normal for almost everything', 'Urgent campaigns interrupt people; use them only for real emergencies.'],
+        ['Do Not Disturb', 'Let it work', 'Normal campaigns wait while people present, share or are in a call, then appear later.'],
+        ['Targeting', 'An NQL query for the people it is about', 'Asking everyone about a problem a few have wastes goodwill.'],
+        ['Questions', 'One to three, in plain words', 'Short campaigns get answered.'],
+        ['Timing', 'Not during big meetings, and not every day to the same people', 'People stop answering otherwise.'],
+        ['Answers from remote action campaigns', 'Write them as a remote action output, or use a workflow', 'Otherwise the answers go to the script, not to reporting.']] },
+    { id: 'flow', t: 'Workflows and alerts', intro: 'Automation that helps, and alerts that mean something.', cols: ['Topic', 'Do this', 'Why'],
+      rows: [['Triggers', 'An event, a schedule, a monitor or the API', 'Pick the one that matches how the problem shows up.'],
+        ['Exits', 'Connect every exit of every thinklet, including Expired', 'An unconnected exit just stops the workflow.'],
+        ['Asking first', 'A campaign thinklet before anything disruptive', 'People decide when their device restarts or an app closes.'],
+        ['Fallback', 'A ServiceNow ticket when the fix fails or nobody answers', 'The case keeps moving.'],
+        ['Monitor detection', 'Metric change across devices for most things', 'One crash on one device is normal.'],
+        ['Notifications', 'The team that owns the app or service', 'Alerts sent to everyone are read by no one.']] },
+    { id: 'errors', t: 'Error messages and statuses', intro: 'The messages you meet most. Read status_details on remote action executions: it says what happened.', cols: ['Message or status', 'What it means', 'First thing to try'],
+      rows: [['the script signature is not trusted', 'The device does not trust the certificate that signed the script.', 'Put the certificate in Trusted Publishers, and its root in Trusted Root, on every device.'],
+        ['HashMismatch', 'The script changed after it was signed, so the signature no longer matches.', 'Sign the final version again, then upload it.'],
+        ['Method invocation is supported only on core types in this language mode', 'App control put PowerShell into Constrained Language Mode.', 'Trust your signing certificate in the app control policy.'],
+        ['waiting_on_device, then expired', 'The device was offline for longer than the expiry.', 'Use a longer expiry, or a scheduled action or workflow.'],
+        ['old_collector', 'The Collector is too old for this feature.', 'Update the Collector to 24.4 or later.'],
+        ['Access to the path is denied', 'The action ran as the user, who cannot touch system folders.', 'Run it as local system.'],
+        ['the field ... is not in devices', 'That measure lives in an events table, not on devices.', 'Join the events table with with, then compute.'],
+        ['401 Unauthorized (Nexthink API)', 'The API token expired or the credential lacks the permission.', 'Tokens last 15 minutes: request a new one, and check the credential\'s permissions.'],
+        ['invalid_client (ServiceNow connector)', 'ServiceNow refused the connector\'s OAuth client ID or secret.', 'Update the connector with the current client secret from ServiceNow.'],
+        ['last_seen weeks ago, for a whole site', 'The site\'s devices cannot reach the instance.', 'Check the site\'s firewall or proxy allows TCP 443 to your instance.']] },
+    { id: 'limits', t: 'Limits worth knowing', intro: 'Numbers that catch people out. Check the documentation for the current values.', cols: ['Limit', 'Value', 'Why it matters'],
+      rows: [['API access token', 'Lasts 15 minutes', 'Integrations must refresh it.'],
+        ['during past 1d', 'The last 24 hours from now', 'On a Monday it does not reach Friday.'],
+        ['devices during past 7d', 'Only devices seen in those 7 days', 'Inventory reports need a longer window or another source.'],
+        ['Locally scheduled remote actions', 'Collector 24.4 or later', 'Older devices skip them.'],
+        ['Campaign questions', 'Keep to one to three', 'Long surveys go unanswered.']] },
+    { id: 'playbooks', t: 'Playbooks', intro: 'The steps for jobs that come up again and again.', cols: ['Job', 'Steps'],
+      rows: [['Devices are missing', 'Check last_seen in NQL. Check the install command has DRV_IP, CRD_PORT and CRD_KEY. Check the site\'s firewall allows TCP 443 to the instance.'],
+        ['A remote action fails', 'Read status and status_details in remote_action.executions. Check the signature, who it runs as, the language mode and the expiry.'],
+        ['The DEX score dropped', 'Open score impact to find the area, then NQL for the app or devices, then what changed: an update, a policy, a threshold.'],
+        ['Roll out a fix', 'Find the devices with NQL, sign the script, run it on a pilot, read the outputs, then widen it, with a campaign if it disrupts people.'],
+        ['An alert is noisy', 'Switch to metric change, scope it to key apps, raise the threshold, and send it to the owning team.']] },
+    { id: 'glossary', t: 'Glossary', intro: 'The Nexthink words used in this lab.', cols: ['Term', 'Meaning'],
+      rows: [['Collector', 'The agent on each device that sends data to your instance.'],
+        ['NQL', 'Nexthink Query Language: how you ask questions of the data.'],
+        ['Investigation', 'A saved NQL query and its result.'],
+        ['Device View', 'Everything about one device, on a timeline.'],
+        ['Remote action', 'A signed script that Nexthink runs on devices.'],
+        ['Campaign', 'A short message or question shown to people on their devices.'],
+        ['Workflow and thinklet', 'An automation, and one step in it.'],
+        ['Monitor', 'A rule that raises an alert when a measure changes.'],
+        ['DEX score', 'A score from 0 to 100 for how well technology works for people.']] }
+  ]
+};
+// ---- xtrb.js ----
+// The troubleshooting lab's estate: a Nexthink instance watching about 2,400 devices. What the toolkit is called,
+// which logs exist, the routine lines every log has, and the network, access and NQL output a case shows when it does
+// not change them. Log lines are "time|flags|text": e is an error, w a warning, ! marks a line that explains the fault.
+const DEX_TRB_ENV = {
+  nx: { res: 'Nexthink web interface', host: 'contoso.<region>.nexthink.cloud', dot: 'nx', shell: 'Queries and scripts', prompt: '>', net: 'Network', acc: 'Access', scope: 'Nexthink instance for Contoso, {region}', who: 'Signed in with the Administrator role for this ticket.' }
+};
+const DEX_TRB_LOGS = {
+  nx: [['audit', 'Audit log', 'Every change to the configuration, and who made it'], ['ra', 'Remote action executions', 'remote_action.executions: status, details and outputs per device'], ['collector', 'Collector log', 'From a device in the ticket, through the Collector\'s local logs'], ['alerts', 'Alerts and notifications', 'Monitors that fired, and who was told']]
+};
+const DEX_TRB_FILL = {
+  nx: { audit: `Mon 09:12:40||Dashboard edited: Service desk overview. User: sam.green@{dom}.
+Tue 14:03:22||Investigation saved: Low disk space, all sites. User: raj.patel@{dom}.`,
+    ra: `07:00:12||Remote action Disk cleanup (scheduled): success on 118 devices, waiting_on_device on 6.
+08:30:40||Remote action Restart Teams (manual): success on {pre}-LT-1042. Triggered by: service desk.`,
+    collector: `08:00:02||Collector service started. Version 25.2. Connected to contoso.<region>.nexthink.cloud:443.
+08:05:10||Data sent: 1,204 events.`,
+    alerts: `Mon 10:14:00||Monitor Outlook crashes (metric change): no alert. Crash rate normal.
+Tue 09:02:00||Monitor Slow logons at {where}: alert raised and sent to EUC-Team. Acknowledged by sam.green@{dom}.` }
+};
+const DEX_TRB_DEF = {
+  nx: { net: [{ t: 'Paths to the Nexthink instance', cols: ['From', 'To', 'Port', 'Status'], rows: [['{where} head office', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed'], ['{city2} office', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed'], ['Home workers (VPN split tunnel)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed, direct']] }],
+    acc: [{ t: 'Roles in Nexthink', cols: ['Who', 'Role', 'View domain'], rows: [['IT-DEX-Admins (group)', 'Administrator', 'All devices'], ['Service-Desk (group)', 'Service desk: Device View and remote actions on one device', 'All devices'], ['Site-Managers (group)', 'Viewer: dashboards only', 'Their own site']] }],
+    shell: [{ cmd: '/* NQL, in Investigations */\ndevices during past 7d\n| summarize devices = count() by operating_system.platform', out: `operating_system.platform  devices
+Windows                    2,214
+macOS                      186` }] }
+};
+const DEX_TRB_WHERE = {
+  nx: [['Is the device reporting at all?', 'NQL: devices with last_seen, then the Collector log on the device'], ['Why did a remote action fail?', 'remote_action.executions: status and status_details'], ['Who changed what?', 'Audit log'], ['Why did the score move?', 'DEX score: score impact, then NQL for the area'], ['Why did nobody answer the campaign?', 'campaign.responses, and the campaign\'s urgency and timing'], ['Why did an integration stop?', 'The connector\'s status and its credentials']]
+};
+// ---- xcases.js ----
+// The troubleshooting lab's cases: six faults on a Nexthink estate of about 2,400 devices. A case has the ticket, the
+// evidence (logs, the console's settings, the network, access, NQL and PowerShell output), the cause, and the fixes to
+// choose from. Log lines are "time|flags|text": e is an error, w a warning, ! marks a line that explains the fault.
+// Settings and table rows end with '!' for the same; in command output a line that starts with ! does. Fixes are
+// [what, need | ok | no, what happens, where, the message when a needed fix is missing]. Wording is simplified from
+// the real products, so the cases teach the method and the words to search for.
+const DEX_CASES = [
+  { id: 'vnx1', track: 'nx', level: 'Starter', prov: 'collector', title: 'A whole office vanished from Nexthink after its move',
+    who: 'Lucy Ward', dept: 'Service desk', first: 'collector',
+    ticket: '"Since the {city2} office moved to its new building on Saturday, every laptop there shows as not seen in Nexthink. People are working normally, but when they call us, Device View has nothing after Friday."',
+    brief: 'On Saturday the {city2} office, about 180 laptops, moved to a new building with a new firewall. The network team built it from their standard branch template (change CHG-6120). Web browsing, Microsoft 365 and Teams all work there.',
+    hint: 'Every laptop at one site went quiet at the same moment, and the laptops themselves work. What do they need to reach, and what changed between them and it?',
+    logMeta: { fw: ['fw', 'Firewall log, new building', 'From the network team: traffic the new firewall allowed or refused'] },
+    logs: { collector: `Fri 17:42:10||{pre2}-LT-2231: data sent, 1,318 events. Connected to contoso.<region>.nexthink.cloud on TCP 443.
+Sat 08:10:44||{pre2}-LT-2231: Collector service started. Version 25.2. IP address 10.62.14.37.
+08:10:50|e!|{pre2}-LT-2231: connection to contoso.<region>.nexthink.cloud on TCP 443 failed: connection timed out. Retrying.
+Mon 09:05:12|e|{pre2}-LT-2231: connection to contoso.<region>.nexthink.cloud on TCP 443 failed: connection timed out. Retrying.`,
+      fw: `Sat 08:10:50|e!|DENY tcp 10.62.14.37:51344 to contoso.<region>.nexthink.cloud:443. Rule: branch-default-deny.
+08:11:02||ALLOW tcp 10.62.14.37:51350 to outlook.office365.com:443. Rule: allow-m365.
+08:12:40||ALLOW tcp 10.62.14.37:51366 to teams.microsoft.com:443. Rule: allow-m365.
+Mon 09:05:12|e|DENY tcp 10.62.21.9:50122 to contoso.<region>.nexthink.cloud:443. Rule: branch-default-deny.` },
+    res: { t: '{pre2}-LT-2231', ty: 'Device', path: 'Device View > {pre2}-LT-2231', rows: [
+      ['Overview', 'Last seen', 'Friday 17:42', '!'],
+      ['Overview', 'Site', '{city2}'],
+      ['Collector', 'Version', '25.2, installed in March'],
+      ['Collector', 'Install settings', 'DRV_IP=contoso.<region>.nexthink.cloud, CRD_PORT=443, CRD_KEY set'],
+      ['Timeline', 'Events since Friday 17:42', 'None']] },
+    net: [{ t: 'Paths to the Nexthink instance', cols: ['From', 'To', 'Port', 'Status'], rows: [
+      ['{where} head office', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed'],
+      ['{city2} office, old building (until Friday)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed by allow-nexthink'],
+      ['{city2} office, new building (since Saturday)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Refused by branch-default-deny', '!'],
+      ['Home workers (VPN split tunnel)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed, direct']] },
+    { t: 'Branch firewall template (CHG-6120)', cols: ['Rule', 'What it allows', 'Ports', 'Action'], rows: [
+      ['allow-m365', 'Microsoft 365 and Teams', 'TCP 443, UDP 3478 to 3481', 'Allow'],
+      ['allow-web', 'Web browsing through the web filter', 'TCP 80, 443', 'Allow'],
+      ['branch-default-deny', 'Everything else. There is no rule for Nexthink.', 'Any', 'Deny', '!']] }],
+    shell: [{ cmd: '/* NQL, in Investigations */\ndevices during past 1d\n| summarize devices = count() by location.site', out: `location.site   devices
+{where}         1,602
+!{city2}         0` },
+    { cmd: '# On a laptop in the new building\nTest-NetConnection contoso.<region>.nexthink.cloud -Port 443', out: `WARNING: TCP connect to contoso.<region>.nexthink.cloud:443 failed
+ComputerName     : contoso.<region>.nexthink.cloud
+RemotePort       : 443
+SourceAddress    : 10.62.14.37
+!TcpTestSucceeded : False` }],
+    q: 'Why has the {city2} office disappeared from Nexthink?',
+    o: ['The new building\'s firewall comes from a template with no rule for Nexthink, so the laptops cannot reach the instance on TCP 443', 'The move broke the Collector on all 180 laptops', 'Nexthink removes devices that move to a new subnet', 'The laptops need their CRD_KEY again on a new network'], a: 0,
+    why: 'Nothing changed in Nexthink or on the laptops. In the new building every connection to the instance on TCP 443 is refused by the branch firewall\'s default deny rule, because the template it was built from has no rule for Nexthink, while the old building\'s firewall had one. Microsoft 365 is allowed, so people noticed nothing.',
+    fix: [['Allow TCP 443 from the new building to the Nexthink instance, as the old firewall did', 'need', 'The laptops reconnect within minutes and Device View fills up again.', 'Firewall', 'The firewall still refuses the laptops\' connections to Nexthink.'],
+      ['Add the Nexthink rule to the branch firewall template', 'ok', 'Optional, and wise: the next office built from it will not go quiet too.', 'Firewall'],
+      ['Reinstall the Collector on the 180 laptops', 'no', 'The Collector is fine: it keeps trying and the firewall keeps refusing it.', 'Intune'],
+      ['Change CRD_PORT to 80, which the firewall allows', 'no', 'The instance takes Collector traffic on TCP 443. Fix the rule, not the laptops.', 'Collector'],
+      ['Tell the service desk the {city2} laptops are back, and why they were missing', 'ok', 'Optional, and it saves them raising the same ticket again.', 'Service desk']],
+    done: { logs: { collector: '10:22:41||{pre2}-LT-2231: connected to contoso.<region>.nexthink.cloud on TCP 443. Data sent.', fw: '10:22:41||ALLOW tcp 10.62.14.37:52011 to contoso.<region>.nexthink.cloud:443. Rule: allow-nexthink.' },
+      res: { 0: 'Today 10:22', 4: 'Events again from 10:22' },
+      net: [{ t: 'Paths to the Nexthink instance', cols: ['From', 'To', 'Port', 'Status'], rows: [
+        ['{where} head office', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed'],
+        ['{city2} office, old building (until Friday)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed by allow-nexthink'],
+        ['{city2} office, new building (since Saturday)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed by allow-nexthink, added today'],
+        ['Home workers (VPN split tunnel)', 'contoso.<region>.nexthink.cloud', 'TCP 443', 'Allowed, direct']] }],
+      shell: { 0: `location.site   devices
+{where}         1,602
+{city2}         176`, 1: `ComputerName     : contoso.<region>.nexthink.cloud
+RemotePort       : 443
+SourceAddress    : 10.62.14.37
+TcpTestSucceeded : True` } },
+    learn: 'When a whole site goes quiet at once, look at the path, not the devices. The Collector only needs outbound TCP 443 to your instance, so put that rule in every network template, and check Nexthink after any network change.',
+    sol: ['Every laptop at {city2} was last seen on Friday evening, just before the move.', 'The Collector log and the firewall log show TCP 443 to the instance refused by branch-default-deny.', 'Allow TCP 443 from the new building to the Nexthink instance.', 'The laptops reconnect, and Device View has data again.'],
+    cli: `# From a laptop in the new building
+Test-NetConnection contoso.<region>.nexthink.cloud -Port 443
+
+/* then, in Investigations */
+devices during past 1d
+| summarize devices = count() by location.site`,
+    mods: ['m2'] },
+
+  { id: 'vnx2', track: 'nx', level: 'Starter', prov: 'flow', title: 'Laptops filled up and nobody was told',
+    who: 'Mark Ellis', dept: 'Service desk', first: 'alerts',
+    ticket: '"Twenty-one laptops in Finance filled their disks this week and people could not save their work. We set up a Nexthink alert for low disk space last year. Why did nobody hear about it?"',
+    brief: 'The monitor Low disk space was set up last year by Dan Fisher, who left Contoso in October. It checks the system drive of every Windows device every hour.',
+    hint: 'Did the monitor fire? If it did, follow the alert: who was it sent to, and are they still here?',
+    logs: { alerts: `Mon 09:02:00|w|Monitor Low disk space: alert raised. 21 devices with less than 5 GB free on the system drive.
+09:02:01|!|Notification for Low disk space: emailed to dan.fisher@{dom}, the only recipient.
+Tue 09:02:00|w|Monitor Low disk space: alert still open, 21 devices. Not acknowledged.
+Tue 09:02:30||Monitor Slow logons at {where}: alert raised and sent to EUC-Team. Acknowledged by sam.green@{dom}.`,
+      audit: `March 11:20:40||Monitor created: Low disk space. Notifications: dan.fisher@{dom}. User: dan.fisher@{dom}.
+October 17:30:02|!|User deactivated: dan.fisher@{dom}. Reason: left the company. User: it-admin@{dom}.` },
+    res: { t: 'Low disk space', ty: 'Monitor', path: 'Alerts and Diagnostics > Manage alerts > Low disk space', rows: [
+      ['Detection', 'Metric', 'System drive free space, below 5 GB'],
+      ['Detection', 'Checked', 'Every hour, on Windows devices'],
+      ['Status', 'Last alert', 'Monday 09:02, 21 devices, still open'],
+      ['Notifications', 'Send to', 'dan.fisher@{dom}', '!'],
+      ['Notifications', 'Owner', 'dan.fisher@{dom}']] },
+    acc: [{ t: 'Nexthink users and groups', cols: ['Who', 'Role', 'Status'], rows: [
+      ['dan.fisher@{dom}', 'Administrator', 'Deactivated in October: left the company', '!'],
+      ['EUC-Team (group, shared mailbox euc-team@{dom})', 'Administrator', 'Active'],
+      ['Service-Desk (group)', 'Service desk: Device View and remote actions on one device', 'Active']] }],
+    shell: [{ cmd: '/* NQL, in Investigations */\ndevices\n| with device_performance.events during past 1d\n| compute free_space = system_drive_free_space.avg()\n| where free_space < 5GB\n| list name, free_space', out: `21 rows
+!{pre}-LT-1310   0.8 GB
+!{pre}-LT-1187   1.2 GB
+{pre}-LT-1402   2.4 GB
+{pre}-LT-1455   3.1 GB` }],
+    q: 'Why did nobody hear about the full disks?',
+    o: ['The alert fired on Monday, but its only recipient is Dan Fisher, who left in October', 'The threshold is too low to catch full disks', 'Nexthink cannot see disk space on Windows', 'The service desk mailbox blocks email from Nexthink'], a: 0,
+    why: 'The monitor did its job: it raised an alert on Monday morning for 21 devices. But its only recipient, and its owner, is Dan Fisher, whose account was deactivated when he left in October, so the alert went to a mailbox nobody reads and was never acknowledged. Anything that belongs to one person stops working when that person leaves.',
+    fix: [['Send the monitor\'s notifications to the EUC-Team shared mailbox, and make the team its owner', 'need', 'Alerts reach people who are still here, whoever leaves next.', 'Monitor', 'The alerts would still go to Dan, who has left.'],
+      ['Run the Disk cleanup remote action on the 21 devices now, and call the people who are worst off', 'need', 'Finance can save their work again today.', 'Remote actions', 'The 21 laptops are still full: free some space now.'],
+      ['Turn the monitor off, as it did not help', 'no', 'The monitor worked. It was the recipient that was wrong.', 'Monitor'],
+      ['Reactivate Dan\'s account so the emails arrive', 'no', 'A leaver\'s account must stay off, and nobody reads his mailbox anyway.', 'Users'],
+      ['Check every other monitor and workflow for people who have left', 'ok', 'Optional, and worth doing: Dan may own others.', 'Alerts']],
+    done: { logs: { alerts: '10:15:00||Notification for Low disk space: emailed to euc-team@{dom}. Acknowledged by lab@{dom}.', ra: '10:12:30||Remote action Disk cleanup (manual): success on 21 devices. Freed 4 to 11 GB each.' },
+      res: { 3: 'euc-team@{dom} (EUC-Team shared mailbox)', 4: 'EUC-Team' } },
+    learn: 'An alert is only as good as the person who receives it. Send alerts to a team mailbox or channel, never to one person, and check monitors and workflows whenever someone leaves.',
+    sol: ['The alerts log shows the monitor fired on Monday for 21 devices.', 'Its only recipient is Dan Fisher, deactivated when he left in October.', 'Send it to the EUC-Team mailbox and make the team its owner.', 'Run Disk cleanup on the 21 laptops now.'],
+    cli: `Alerts and Diagnostics > Manage alerts > Low disk space > Notifications: replace dan.fisher with euc-team@{dom}
+
+/* the laptops to clean up now */
+devices
+| with device_performance.events during past 1d
+| compute free_space = system_drive_free_space.avg()
+| where free_space < 5GB
+| list name, free_space`,
+    mods: ['m6'] },
+
+  { id: 'vnx3', track: 'nx', level: 'Intermediate', prov: 'ra', title: 'The VPN dropped for everyone at 11:00',
+    who: 'Helen Brooks', dept: 'Communications', first: 'ra',
+    ticket: '"At eleven o\'clock the VPN dropped for everyone working from home, right in the middle of the all-hands call. It came back after a minute or two. Was this IT?"',
+    brief: 'Last week Raj made the remote action Repair VPN client. It restarts the VPN service, which fixes a known fault where the tunnel hangs after sleep. He ran it by hand on the few laptops that hung. On Monday afternoon he set it to run by itself every day at 11:00, so hung laptops get fixed without a call.',
+    hint: 'A scheduled remote action runs on whatever its targeting query returns at that moment. What does this query return? And what does the script do on a laptop that is fine?',
+    logs: { ra: `11:00:02|e!|Remote action Repair VPN client (scheduled): targeting query returned 2,214 devices. Sent to all of them.
+11:00:09|w|Remote action Repair VPN client: success on 1,604 devices. Output: VPN service restarted.
+11:00:40||Remote action Repair VPN client: waiting_on_device on 610 devices.`,
+      audit: `Mon 16:40:12|!|Remote action edited: Repair VPN client. Trigger: scheduled, every day at 11:00. Targeting query: devices during past 7d | where operating_system.platform == Windows. User: raj.patel@{dom}.`,
+      alerts: `11:01:00|w|Monitor VPN disconnections (metric change): alert raised. 1,604 devices disconnected from the VPN within one minute. Sent to EUC-Team.` },
+    res: { t: 'Repair VPN client', ty: 'Remote action', path: 'Remote Actions > Manage remote actions > Repair VPN client', rows: [
+      ['General', 'Purpose', 'Remediation: restarts the VPN service'],
+      ['Triggering', 'Trigger', 'Scheduled, every day at 11:00'],
+      ['Triggering', 'Targeting query', 'devices during past 7d | where operating_system.platform == Windows', '!'],
+      ['Script', 'What it does', 'Restart-Service VpnAgent -Force, on every device it runs on, hung or not', '!'],
+      ['Script', 'Run as', 'Local system'],
+      ['Script', 'Signed', 'Yes, with the Contoso code-signing certificate'],
+      ['Triggering', 'Pilot', 'None: it went straight to every device']] },
+    shell: [{ cmd: '/* NQL: what the targeting query returns */\ndevices during past 7d\n| where operating_system.platform == Windows\n| summarize devices = count()', out: 'devices\n!2,214' },
+    { cmd: '/* NQL: how many laptops were really hung this morning */\nremote_action.get_vpn_status.executions during past 1d\n| summarize devices = count() by outputs.TunnelState', out: `outputs.TunnelState   devices
+Up                    1,592
+!Hung                  14` }],
+    q: 'Why did the VPN drop for everyone at 11:00?',
+    o: ['The schedule runs on every Windows device seen this week, and the script restarts the VPN whether it is hung or not', 'The VPN gateway was overloaded by the all-hands call', 'A Windows update restarted the VPN service', 'A Collector update at 11:00 broke the VPN'], a: 0,
+    why: 'A scheduled remote action runs on every device its targeting query returns. Monday\'s change used a query for every Windows device seen this week, and the script restarts the VPN service without checking first, so 1,604 online laptops lost the tunnel at the same moment, including everyone on the call. Only 14 laptops were actually hung.',
+    fix: [['Target only the laptops whose tunnel is hung, from the Get VPN status output', 'need', 'Tomorrow at 11:00 it runs on the few laptops that need it.', 'Remote action', 'Tomorrow at 11:00 it would run on every Windows device again.'],
+      ['Make the script check the tunnel first and restart only if it is down, then sign it again', 'need', 'Even if a query is wrong one day, working laptops keep their connection.', 'Script', 'The query is narrower, but the script still restarts working VPNs. Make it check first.'],
+      ['Try the new version on a pilot group for a week before everyone', 'ok', 'Optional, and good practice for anything that disrupts people.', 'Remote action'],
+      ['Delete the remote action', 'no', 'The 14 hung laptops still need it.', 'Remote action'],
+      ['Move the schedule to 03:00, when nobody works', 'no', 'It would still restart working VPNs: laptops that are off run it when they next come online, at nine in the morning.', 'Remote action']],
+    done: { logs: { ra: 'Wed 11:00:02||Remote action Repair VPN client (scheduled): targeting query returned 12 devices. Tunnel was down on 12, restarted on 12.', audit: '10:40:12||Remote action edited: Repair VPN client. Targeting query: hung tunnels only. Script: checks first, signed again. User: lab@{dom}.' },
+      res: { 2: 'Only devices whose Get VPN status output today is Hung', 3: 'Checks the tunnel first, restarts the service only if it is down. Signed again.', 6: 'IT pilot group for a week, then everyone' } },
+    learn: 'A scheduled remote action runs on everything its query returns, every time. Target only the devices with the problem, make the script check before it changes anything, and try schedules on a pilot group first.',
+    sol: ['The remote action log shows the 11:00 run went to 2,214 devices.', 'Monday\'s edit made it scheduled, targeting every Windows device, with a script that always restarts the VPN.', 'Only 14 laptops were hung: target those, and make the script check first.', 'Try it on a pilot group, then let it run on its own.'],
+    cli: `# Script: restart only when the tunnel is down, then sign it again
+if (-not (Test-NetConnection intranet.{dom} -Port 443 -InformationLevel Quiet)) {
+  Restart-Service VpnAgent -Force
+}
+
+/* The laptops to target: only hung tunnels */
+remote_action.get_vpn_status.executions during past 1d
+| where outputs.TunnelState == "Hung"
+| list device.name`,
+    mods: ['m5'] },
+
+  { id: 'vnx4', track: 'nx', level: 'Intermediate', prov: 'nql', title: 'The refresh report is 460 laptops short',
+    who: 'Kate Lowe', dept: 'Laptop refresh project', first: 'audit',
+    ticket: '"Our Nexthink report says we have 1,940 Windows laptops, but Intune says 2,400. Finance will not sign off the refresh budget until the numbers agree. Is Nexthink missing 460 laptops?"',
+    brief: 'The refresh project saved the Investigation Laptops for refresh on Monday. It counts Windows laptops by model, and finance use it to price replacements. Intune\'s device list, filtered to laptop models, shows 2,400. About 120 spare laptops wait in the {where} IT store room, switched off, until they are given out.',
+    hint: 'Read the first line of the query: which laptops can it ever count? Then look at what Intune counts that Nexthink cannot.',
+    logs: { audit: `Mon 10:12:40|!|Investigation saved: Laptops for refresh. Query starts: devices during past 7d. Shared with: Refresh project, Finance. User: kate.lowe@{dom}.
+Tue 14:03:22||Investigation saved: Low disk space, all sites. User: raj.patel@{dom}.` },
+    res: { t: 'Laptops for refresh', ty: 'Investigation', path: 'Investigations > Laptops for refresh', rows: [
+      ['Query', 'Table and time frame', 'devices during past 7d', '!'],
+      ['Query', 'Filters', 'operating_system.platform == Windows and hardware.type == laptop'],
+      ['Query', 'Result', '1,940 laptops, by model'],
+      ['Intune, to compare', 'Windows laptops', '2,400'],
+      ['Intune, to compare', 'Of those, no check-in for 90 days', '148', '!'],
+      ['Sharing', 'Who uses it', 'Refresh project, Finance']] },
+    shell: [{ cmd: '/* NQL: the same query, over 30 days */\ndevices during past 30d\n| where operating_system.platform == Windows and hardware.type == laptop\n| summarize laptops = count()', out: 'laptops\n!2,252' },
+    { cmd: '/* NQL: the laptops seen longest ago */\ndevices during past 30d\n| where operating_system.platform == Windows and hardware.type == laptop\n| sort last_seen asc\n| limit 5\n| list name, last_seen, location.site', out: `name            last_seen      location.site
+!{pre}-LT-0412   26 days ago    {where}, IT store room
+!{pre}-LT-0977   26 days ago    {where}, IT store room
+{pre2}-LT-1530  19 days ago    {city2}
+{pre}-LT-1204   15 days ago    {where}
+{pre2}-LT-1611  12 days ago    {city2}` },
+    { cmd: '# Intune, with Microsoft Graph PowerShell: Windows devices with no check-in for 90 days\nGet-MgDeviceManagementManagedDevice -All -Filter "operatingSystem eq \'Windows\'" |\n  Where-Object { $_.LastSyncDateTime -lt (Get-Date).AddDays(-90) } |\n  Measure-Object | Select-Object Count', out: 'Count\n-----\n!  148' }],
+    q: 'Why is the report 460 laptops short of Intune?',
+    o: ['The query only counts laptops seen in the last 7 days, so 312 that were switched off for longer are missing, and 148 Intune records are laptops that have not checked in for 90 days', 'The Collector is missing from 460 laptops', 'Nexthink only counts laptops with someone signed in', 'Intune counts every laptop twice'], a: 0,
+    why: '"devices during past 7d" only returns devices that reported in the last 7 days. Spares in the store room, laptops in repair and the laptops of people on leave are real but switched off, so the report never sees them: over 30 days it finds 2,252. The other 148 exist only in Intune: records of laptops with no check-in for 90 days, most likely lost or retired. Neither tool is wrong; they answer different questions.',
+    fix: [['Count laptops seen in the past 30 days, and add last_seen so people see how fresh each one is', 'need', 'The report shows 2,252, with the spares and long-off laptops in view.', 'Investigation', 'The report still only counts laptops seen this week.'],
+      ['Check the 148 Intune records against the asset register, and retire the ones that are gone', 'need', 'Intune drops to the laptops that exist, and finance do not budget for 148 laptops nobody has.', 'Intune', 'Intune still counts 148 laptops that have not checked in for three months.'],
+      ['Deploy the Collector again to all 2,400 laptops', 'no', 'The Collector is not missing: those laptops were switched off, or no longer exist.', 'Intune'],
+      ['Give finance the Intune number, as it is bigger', 'no', 'It includes 148 laptops nobody has seen for 90 days, so you would buy replacements for laptops you no longer have.', 'Finance'],
+      ['Explain the difference to finance in one line on the report', 'ok', 'Optional, and it saves the same question next quarter.', 'Investigation']],
+    done: { logs: { audit: '10:40:12||Investigation edited: Laptops for refresh. Time frame: past 30d, last_seen added. User: lab@{dom}.' },
+      res: { 0: 'devices during past 30d', 2: '2,252 laptops, by model, with last_seen', 3: '2,252, after retiring the laptops that are gone', 4: '0: all 148 confirmed gone in the asset register and retired' },
+      shell: { 2: 'Count\n-----\n    0' } },
+    learn: 'The time frame decides what a query can ever count: "during past 7d" means seen in the last 7 days, not owned. For inventory, use a longer window, show last_seen, and expect Intune to hold old records that need tidying.',
+    sol: ['The Investigation starts with devices during past 7d, so it only sees laptops that reported this week.', 'Over 30 days Nexthink finds 2,252: the other 312 were switched off, such as spares in the store room.', 'Intune holds 148 records with no check-in for 90 days.', 'Count over 30 days, and retire the 148 dead records after checking the asset register.'],
+    cli: `devices during past 30d
+| where operating_system.platform == Windows and hardware.type == laptop
+| summarize laptops = count() by hardware.model`,
+    mods: ['m3'] },
+
+  { id: 'vnx5', track: 'nx', level: 'Advanced', prov: 'ra', title: 'Our own scripts broke when we moved them to Git', codes: ['HashMismatch'],
+    who: 'Omar Haddad', dept: 'Service desk', first: 'ra',
+    ticket: '"Since Tuesday afternoon our own remote actions fail on every device: Clear Teams cache, Get Outlook add-ins, all of them. The ones from the Nexthink Library still work. Raj says he did not change a single line."',
+    brief: 'On Tuesday Raj moved the team\'s remote action scripts into a Git repository (change CHG-6180), then uploaded each one again from the repository so Nexthink and the repository match. The scripts were signed in March with the Contoso code-signing certificate, which every device trusts. Raj works on a Mac.',
+    hint: 'Raj did not change a line, but did the files change? A signature covers every byte. Compare the copy in the repository with the original on the old file share.',
+    logs: { ra: `Tue 11:02:10||Remote action Clear Teams cache (manual): success on {pre}-LT-1042.
+Tue 14:20:31|e|Remote action Clear Teams cache (manual): failure on {pre}-LT-1042.
+14:20:31|e!|status_details: File Clear-TeamsCache.ps1 cannot be loaded. The contents of the file might have been changed, because the hash of the file does not match the hash stored in the digital signature.
+Wed 08:00:12|e|Remote action Get Outlook add-ins (scheduled): failure on 2,190 devices. The same status_details.
+08:05:40||Remote action Restart print spooler (Nexthink Library): success on 3 devices.`,
+      audit: `Tue 13:52:08|!|Remote action edited: Clear Teams cache. Script for Windows replaced with Clear-TeamsCache.ps1, uploaded from the repository. User: raj.patel@{dom}.
+13:53:40||Remote action edited: Get Outlook add-ins. Script for Windows replaced, uploaded from the repository. User: raj.patel@{dom}.
+13:55:02||Four more remote actions edited the same way. User: raj.patel@{dom}.` },
+    res: { t: 'Clear Teams cache', ty: 'Remote action', path: 'Remote Actions > Manage remote actions > Clear Teams cache', rows: [
+      ['Script for Windows', 'File in Nexthink', 'Clear-TeamsCache.ps1, 4,096 bytes, replaced on Tuesday at 13:52', '!'],
+      ['Script for Windows', 'The original, on the old file share', 'Clear-TeamsCache.ps1, 4,212 bytes, signed in March'],
+      ['Script for Windows', 'Run as', 'Local system'],
+      ['Collector setting', 'RA_EXECUTION_POLICY', 'signed_trusted_or_nexthink'],
+      ['Certificate', 'Contoso Code Signing', 'Trusted on every device. Valid until 2028.']] },
+    shell: [{ cmd: '# On a Windows PC: the copy from the repository, then the original\nGet-AuthenticodeSignature .\\repo\\Clear-TeamsCache.ps1, .\\share\\Clear-TeamsCache.ps1 | Format-Table Status, Path', out: `Status        Path
+------        ----
+!HashMismatch  ...\\repo\\Clear-TeamsCache.ps1
+Valid         ...\\share\\Clear-TeamsCache.ps1` },
+    { cmd: '# Do the lines end in CR LF, as they did when the script was signed?\n(Get-Content .\\repo\\Clear-TeamsCache.ps1 -Raw).Contains("`r`n")\n(Get-Content .\\share\\Clear-TeamsCache.ps1 -Raw).Contains("`r`n")', out: '!False\nTrue' },
+    { cmd: '# On Raj\'s Mac, in the repository\ncat .gitattributes\ngit check-attr text eol -- Clear-TeamsCache.ps1', out: `!* text=auto eol=lf
+Clear-TeamsCache.ps1: text: auto
+Clear-TeamsCache.ps1: eol: lf` }],
+    q: 'Why do the team\'s own scripts fail since Tuesday?',
+    o: ['The repository\'s .gitattributes changed every script\'s line endings from CR LF to LF, so the files no longer match their signatures', 'The code-signing certificate expired on Tuesday', 'The Nexthink Library replaced the team\'s scripts', 'Scripts uploaded from a Mac cannot run on Windows'], a: 0,
+    why: 'A signature covers every byte of a script, including the invisible characters at the end of each line. The repository\'s .gitattributes says text=auto eol=lf, so Git stored the scripts with LF line endings instead of the CR LF they were signed with. Nobody changed a word, but the files changed, so PowerShell reports HashMismatch and refuses to run them. The certificate is fine: the originals on the file share are still Valid.',
+    fix: [['Tell Git to leave the scripts byte for byte: add *.ps1 -text to .gitattributes, and commit the signed originals again', 'need', 'The repository now holds the files exactly as they were signed.', 'Repository', 'The repository still rewrites the line endings, so the next upload would break them again.'],
+      ['Upload the six scripts again from the signed originals, once Get-AuthenticodeSignature says Valid', 'need', 'The remote actions run again on every device.', 'Remote actions', 'Nexthink still has the broken copies: upload the good ones.'],
+      ['Set RA_EXECUTION_POLICY to unrestricted', 'no', 'Every device would then run any script, signed or not. The signatures are doing their job.', 'Collector'],
+      ['Buy a new code-signing certificate', 'no', 'The certificate is fine: the originals on the file share are still Valid.', 'Certificates'],
+      ['Check Get-AuthenticodeSignature before every upload, as a step in the team\'s checklist', 'ok', 'Optional, and it catches this in seconds next time.', 'Process']],
+    done: { logs: { ra: '10:31:12||Remote action Clear Teams cache (manual): success on {pre}-LT-1042.', audit: '10:28:40||Six remote actions edited: scripts replaced with the signed originals. User: lab@{dom}.' },
+      res: { 0: 'Clear-TeamsCache.ps1, 4,212 bytes, the signed original, uploaded again today' },
+      shell: { 0: `Status  Path
+------  ----
+Valid   ...\\repo\\Clear-TeamsCache.ps1
+Valid   ...\\share\\Clear-TeamsCache.ps1`, 1: 'True\nTrue', 2: `* text=auto eol=lf
+*.ps1 -text
+Clear-TeamsCache.ps1: text: unset
+Clear-TeamsCache.ps1: eol: lf` } },
+    learn: 'A signature covers every byte, line endings included. Keep signed scripts away from anything that rewrites them: mark them -text in .gitattributes, and check that Get-AuthenticodeSignature says Valid before you upload.',
+    sol: ['Only the team\'s own scripts fail, with HashMismatch, since Tuesday\'s uploads.', 'The repository copies end their lines in LF; the signed originals in CR LF.', 'The .gitattributes rule text=auto eol=lf rewrote them on commit.', 'Add *.ps1 -text, commit the signed originals again, and upload them.'],
+    cli: `# .gitattributes
+*.ps1 -text
+
+# Before every upload: it must say Valid
+Get-AuthenticodeSignature .\\Clear-TeamsCache.ps1 | Select-Object Status`,
+    mods: ['m5'] },
+
+  { id: 'vnx6', track: 'nx', level: 'Advanced', prov: 'integ', title: 'Self-healing stopped raising ServiceNow incidents', codes: ['invalid_client'],
+    who: 'Grace Okafor', dept: 'Problem management', first: 'flow',
+    ticket: '"Nexthink used to raise a ServiceNow incident whenever self-healing could not fix a laptop. There have been none since Friday evening, yet people keep calling about full disks. Has self-healing stopped?"',
+    brief: 'The workflow Disk space self-heal runs when a laptop drops below 5 GB free. It runs Disk cleanup, and if the disk is still low it raises a ServiceNow incident through the connector credentials ServiceNow-prod (OAuth 2.0, client credentials). The ServiceNow team change their integration secrets every 90 days.',
+    hint: 'Self-healing still runs. Which step fails, what does its error mean, and what changed on the other side?',
+    logMeta: { flow: ['flow', 'Workflow executions', 'Each run of a workflow, step by step'], snow: ['snow', 'ServiceNow system log', 'From the ServiceNow team: their side of the integration'] },
+    logs: { flow: `Fri 16:40:12||Disk space self-heal, {pre}-LT-0871: Disk cleanup success. Still below 5 GB. ServiceNow: incident INC0041877 created.
+Mon 09:12:03|e|Disk space self-heal, {pre}-LT-1310: Disk cleanup success. Still below 5 GB. ServiceNow step failed.
+09:12:03|e!|ServiceNow step: token request to contoso.service-now.com refused: 401 Unauthorized, invalid_client. Credentials: ServiceNow-prod.
+Tue 08:47:51|e|Disk space self-heal, {pre2}-LT-1530: Disk cleanup success. Still below 5 GB. ServiceNow step failed: 401 invalid_client.`,
+      snow: `Fri 18:00:00|!|Application registry, Nexthink integration: client secret rotated, as every 90 days. The old secret is no longer accepted. User: snow-admin.
+Mon 09:12:03|e|OAuth token request from the Nexthink integration refused: invalid_client.`,
+      ra: `Mon 09:11:40||Remote action Disk cleanup (workflow): success on {pre}-LT-1310. Freed 1.4 GB.
+Tue 08:47:20||Remote action Disk cleanup (workflow): success on {pre2}-LT-1530. Freed 0.9 GB.`,
+      audit: `September 10:02:40||Connector credentials updated: ServiceNow-prod. Client secret replaced after the last rotation. User: raj.patel@{dom}.
+Mon 09:12:40||Dashboard edited: Service desk overview. User: sam.green@{dom}.` },
+    res: { t: 'ServiceNow-prod', ty: 'Connector credentials', path: 'Administration > Connector credentials > ServiceNow-prod', rows: [
+      ['Credentials', 'Protocol', 'OAuth 2.0, client credentials'],
+      ['Credentials', 'Token URL', 'https://contoso.service-now.com/oauth_token.do'],
+      ['Credentials', 'Client ID', 'Unchanged since set-up'],
+      ['Credentials', 'Client secret', 'Last replaced in September', '!'],
+      ['Used by', 'Workflows', 'Disk space self-heal, Teams self-heal']] },
+    net: [{ t: 'Paths for the integration', cols: ['From', 'To', 'Port', 'Status'], rows: [['Nexthink instance', 'contoso.service-now.com', 'TCP 443', 'Reachable: ServiceNow answers, and refuses the secret']] }],
+    acc: [{ t: 'ServiceNow application registry: Nexthink integration', cols: ['Setting', 'Value'], rows: [
+      ['Client ID', 'The same as in Nexthink'],
+      ['Client secret', 'Rotated on Friday at 18:00, as every 90 days', '!'],
+      ['Active', 'Yes'],
+      ['Integration user', 'svc-nexthink, with the itil role']] }],
+    shell: [{ cmd: '# Test the secret Nexthink has, from a PC\nInvoke-RestMethod -Method Post -Uri https://contoso.service-now.com/oauth_token.do -Body @{ grant_type = "client_credentials"; client_id = $id; client_secret = $secretInNexthink }', out: `Invoke-RestMethod: Response status code does not indicate success: 401 (Unauthorized).
+!{"error":"invalid_client"}` },
+    { cmd: '/* NQL: the runs that ended without an incident */\nworkflow.executions during past 7d\n| where workflow.name == "Disk space self-heal" and status == failure\n| summarize runs = count()', out: 'runs\n!37' }],
+    q: 'Why have no ServiceNow incidents been raised since Friday?',
+    o: ['The ServiceNow team rotated the integration\'s client secret on Friday, and Nexthink still sends the old one, so every token request is refused', 'The workflow was switched off on Friday', 'The Disk cleanup remote action stopped working', 'Nexthink API tokens expire after 15 minutes'], a: 0,
+    why: 'The workflow still runs and Disk cleanup still works; only the ServiceNow step fails. ServiceNow refuses the token request with 401 invalid_client, which means it does not accept the client ID or secret. Nothing changed in Nexthink since September, but on Friday at 18:00 the ServiceNow team rotated the secret, as they do every 90 days, and nobody updated the connector credentials in Nexthink.',
+    fix: [['Put the new client secret into the connector credentials ServiceNow-prod', 'need', 'The next run gets a token and raises its incident.', 'Connector credentials', 'ServiceNow still refuses the old secret.'],
+      ['Raise incidents for the 37 runs that failed since Friday', 'need', 'Nobody falls through the gap: each laptop gets its ticket.', 'ServiceNow', 'The secret works again, but 37 laptops that failed since Friday still have no ticket.'],
+      ['Switch the connector to basic authentication with a service desk agent\'s own account', 'no', 'A person\'s password breaks when they leave or change it, and gives the integration all their access.', 'Connector credentials'],
+      ['Remove the ServiceNow step so the workflow stops failing', 'no', 'Then laptops that self-healing cannot fix are never reported.', 'Workflow'],
+      ['Add "update Nexthink" to the ServiceNow team\'s rotation checklist, and alert when the ServiceNow step fails', 'ok', 'Optional, and it stops this happening every 90 days.', 'Process']],
+    done: { logs: { flow: '10:05:12||Disk space self-heal, {pre}-LT-1310: ServiceNow: incident INC0042113 created.', snow: '10:05:12||OAuth token issued to the Nexthink integration.', audit: '10:03:30||Connector credentials updated: ServiceNow-prod. Client secret replaced. User: lab@{dom}.' },
+      res: { 3: 'Replaced today, after Friday\'s rotation' },
+      shell: { 0: `access_token : (a token)
+token_type   : Bearer
+expires_in   : 1799` } },
+    learn: 'When an integration suddenly gets 401 and nothing changed on your side, look at the other side: secrets expire and get rotated. Keep a list of where each secret is used, and alert when a step fails, not only when it works.',
+    sol: ['The workflow runs and Disk cleanup works; only the ServiceNow step fails, with 401 invalid_client.', 'ServiceNow rotated the client secret on Friday at 18:00.', 'Nexthink still has the secret from September: put the new one in ServiceNow-prod.', 'Raise incidents for the 37 failed runs since Friday.'],
+    cli: `Administration > Connector credentials > ServiceNow-prod > Client secret: paste the new secret from the ServiceNow team
+
+/* the runs that still need an incident */
+workflow.executions during past 7d
+| where workflow.name == "Disk space self-heal" and status == failure
+| list device.name`,
+    mods: ['m6'] }
+];
+// ---- xcon.js ----
+// Walkthrough videos for labs whose console screens follow the CON contract: each screen has a label, title, crumb,
+// brief, secs, ruleTitle, fields() (k, sec, label, type, opts, def, rec, why, show, chk), rule(f), created(f), acts,
+// and one function per act that returns { lvl, title, lines }. xConWalk(p) turns a screen into the adapter that
+// xvideos.js draws: the real fields, from the screen's defaults to the recommended answer.
+const xLower = s => String(s).replace(/^./, c => c.toLowerCase());
+function xConDesc(d, v) {
+  if (d.type === 'chk') return { type: 'chk', on: !!v, l: loc(d.l || d.label) };
+  if (d.type === 'radio') return { type: 'radio', opts: d.opts.map(o => [loc(o[1]), String(v) === String(o[0])]) };
+  if (d.type === 'multi') return { type: 'multi', opts: d.opts.map(o => [loc(o[1]), (v || []).includes(o[0])]) };
+  if (d.type === 'sel') { const o = d.opts.find(x => String(x[0]) === String(v)); return { type: 'sel', text: o ? loc(o[1]) : '' }; }
+  return { type: 'text', text: v == null ? '' : String(v) };
+}
+function xConSet(d, v) {
+  const D = xConDesc(d, v);
+  if (D.type === 'chk') return (D.on ? 'Tick ' : 'Untick ') + D.l + '.';
+  if (D.type === 'radio') { const o = D.opts.find(x => x[1]); return 'Choose ' + (o ? o[0] : 'the right option') + '.'; }
+  if (D.type === 'multi') { const on = D.opts.filter(x => x[1]).map(x => x[0]); return on.length ? 'Tick ' + vList(on) + '.' : 'Untick every option.'; }
+  if (D.type === 'sel') return 'Choose ' + D.text + '.';
+  return D.text !== '' ? 'Type ' + D.text + '.' : 'Leave it empty.';
+}
+function xConIssues(p, f) { const out = {}; CON[p].fields().forEach(d => { if (d.show && !d.show(f)) return; const r = d.chk && d.chk(f); if (r) out[d.k] = { lvl: r[0], msg: loc(r[1]) }; }); return out; }
+function xConWalk(p, o) {
+  const P = CON[p]; o = o || {};
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const def = conDefaults(p), rec = conRec(p);
+  return {
+    id: p, scope: o.scope, area: o.area || 'build', level: o.level || 'Intermediate', dot: o.dot || P.dot,
+    title: o.title || P.label, desc: o.desc || 'Every page of the set-up screen, from its defaults to the safe answer for the brief.', brief: P.brief,
+    portal: { name: P.title, url: o.url || '', short: o.short || P.title }, verb: o.verb || 'Create', done: o.done || 'Deployment complete',
+    ruleTitle: P.ruleTitle, crumb: P.crumb, secs: P.secs, def, rec, endCap: o.endCap,
+    fields: (sec, f) => { const iss = xConIssues(p, f); return P.fields().filter(d => d.sec === sec && (!d.show || d.show(f))).map(d => Object.assign(xConDesc(d, f[d.k]), { k: d.k, label: loc(d.label), issue: iss[d.k] || null })); },
+    steps: () => {
+      const out = []; const f = clone(def);
+      P.secs.filter(s => s[0] !== 'review').forEach(([sec]) => P.fields().filter(d => d.sec === sec).forEach(d => {
+        if (d.show && !d.show(rec)) return;
+        if (JSON.stringify(f[d.k]) === JSON.stringify(rec[d.k])) return;
+        const vis = !d.show || d.show(f); const iss = vis ? xConIssues(p, f)[d.k] : null; const set = xConSet(d, rec[d.k]);
+        out.push({ k: d.k, sec, label: loc(d.label), keys: [d.k], set: iss ? set : loc(d.label) + ': ' + xLower(set), why: loc(d.why || ''), issue: iss ? iss.msg : '' });
+        f[d.k] = clone(rec[d.k]);
+      }));
+      return out;
+    },
+    review: f => P.rule(f).map(r => [loc(r[0]), r[1] === 'ok' || r[1] === true]),
+    created: f => P.created(f),
+    tests: f => P.acts.slice(0, 2).map(a => { const r = P[a[0]](f); return { label: loc(a[1]), res: { lvl: r.lvl, title: loc(r.title), lines: r.lines.map(loc) } }; })
+  };
+}
+// ---- xlab.js ----
+// How the DEX & Nexthink Lab plugs into the shared add-ons (xvideos.js, xhandbook.js, xtrouble.js and xcon.js):
+// XV lists the videos, XH the handbook and XT the troubleshooting lab. The lab has one product, so none of them
+// has a scope switch.
+const DEX_AREAS = { basics: 'DEX basics', collector: 'Collector', nql: 'NQL', score: 'DEX score', ra: 'Remote actions', camp: 'Campaigns', flow: 'Workflows and alerts', integ: 'Integrations' };
+const DEX_NX = { url: 'contoso.<region>.nexthink.cloud', short: 'Nexthink web interface' };
+const DEX_WALK = {
+  collector: { title: 'Package the Collector in Intune', area: 'collector', level: 'Starter', url: 'intune.microsoft.com', short: 'Intune admin centre' },
+  ra: Object.assign({ title: 'Create a remote action', area: 'ra', level: 'Intermediate' }, DEX_NX),
+  campaign: Object.assign({ title: 'Create a campaign', area: 'camp', level: 'Starter' }, DEX_NX),
+  workflow: Object.assign({ title: 'Build a self-healing workflow', area: 'flow', level: 'Intermediate' }, DEX_NX),
+  monitor: Object.assign({ title: 'Create a monitor', area: 'flow', level: 'Intermediate' }, DEX_NX),
+  dexcfg: Object.assign({ title: 'Set up the DEX score', area: 'score', level: 'Advanced' }, DEX_NX)
+};
+
+// ---------- videos ----------
+const XV = {
+  areas: DEX_AREAS,
+  explainers: () => DEX_EXPLAINERS,
+  walks: () => CON_ORDER.filter(p => DEX_WALK[p]).map(p => xConWalk(p, Object.assign({ endCap: 'Now do it yourself in the console lab. It starts from the same defaults, and the check tells you how you are doing.' }, DEX_WALK[p]))),
+  tickets: () => TICKETS.map(t => Object.assign({}, t, { area: DEX_AREAS[t.prov] ? t.prov : 'basics', provName: TK_PROV[t.prov] || '' })),
+  tryWalk: p => { if (CON[p]) { S.con.p = p; S.con.sec = 0; S.con.phase[p] = 'form'; } go('console'); },
+  openTicket: id => { S.openTicket = id; go('missions'); setTimeout(() => { const t = document.getElementById('ticket'); if (t) t.scrollIntoView({ block: 'start' }); }, 80); },
+  openModule: m => { if (m && MODULES.some(x => x.id === m)) S.mod = m; go(m ? 'academy' : 'missions'); }
+};
+
+// ---------- handbook ----------
+const XH = {
+  checked: '23 December 2026',
+  secs: () => DEX_HB.nx,
+  title: () => 'Nexthink handbook',
+  sub: () => 'The reference to keep open while you run Nexthink: consoles, NQL, Collector settings, remote actions, campaigns, workflows and alerts, error messages, limits and playbooks.',
+  docTitle: () => '8/24 Elite DEX & Nexthink Lab: the Nexthink handbook',
+  file: () => 'nexthink-handbook.md',
+  placeholder: 'Search: an error, a query, a setting, a term...',
+  related: q => {
+    const parts = String(q || '').toLowerCase().trim().split(/\s+/).filter(Boolean); const hit = txt => { const t = String(loc(txt)).toLowerCase(); return parts.every(p => t.includes(p)); };
+    return [
+      { h: 'Fault tickets', items: TICKETS.filter(t => hit([t.title, t.ticket, t.evidence, t.why, t.fix.portal, t.fix.cli].join(' '))).map(t => ({ small: (TK_PROV[t.prov] || '') + ', ' + t.level, title: t.title, text: t.ticket, a: 'vTicket', data: { t: t.id }, btn: 'Open the ticket' })) },
+      { h: 'Troubleshooting cases', items: DEX_CASES.filter(x => hit([x.title, x.ticket, x.brief, x.why, x.learn].join(' '))).map(x => ({ small: (TK_PROV[x.prov] || '') + ', ' + x.level, title: x.title, text: x.ticket, a: 'trOpen', data: { c: x.id }, btn: 'Open the case' })) }
+    ];
+  }
+};
+
+// ---------- troubleshooting lab ----------
+const XT = {
+  scope: () => 'nx',
+  setScope: () => {},
+  name: () => 'Nexthink',
+  areaName: k => DEX_AREAS[k] || k,
+  levels: ['Starter', 'Intermediate', 'Advanced'],
+  intro: () => 'Work real Nexthink faults the way you would on shift: read the logs, the console\'s settings, the network, who has access and the NQL and PowerShell output, find the evidence, name the cause and fix it. Nothing connects to a real service.',
+  env: DEX_TRB_ENV, logs: DEX_TRB_LOGS, fill: DEX_TRB_FILL, def: DEX_TRB_DEF, where: DEX_TRB_WHERE,
+  cases: DEX_CASES,
+  module: id => { const m = MODULES.find(x => x.id === id); return m ? { id: m.id, title: m.title } : null; },
+  openModule: m => XV.openModule(m),
+  vidArea: x => x.prov,
+  cliTitle: 'In NQL or PowerShell, or where to click'
+};
+// ---- xvideos.js ----
+// Video tutorials that play inside the lab, with chapters, captions, an optional voice-over (the device's own text to speech) and a transcript.
+// Shared by the 8/24 Elite labs. Three kinds: explainers drawn as diagrams, a walkthrough of every console screen built from its real
+// settings, and a fix-it video for every fault ticket and troubleshooting case. Nothing is downloaded: every frame is drawn from the lab's data.
+// The lab describes itself through XV (see the lab's own xlab.js): its areas, explainers, screens (as walkthrough adapters) and tickets.
+Object.entries({
+  videos: 'M3 5h18v14H3zM10 9l5 3-5 3z', play: 'M8 5l11 7-11 7z', pause: 'M9 5v14M15 5v14', cc: 'M3 6h18v12H3zM7 10.5h4M13 10.5h4M7 14h6M15 14h2',
+  vol: 'M4 9h4l5-4v14l-5-4H4zM16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  back: 'M11 7l-5 5 5 5M18 7l-5 5 5 5', fwd: 'M13 7l5 5-5 5M6 7l5 5-5 5', alert: 'M12 3l10 18H2z M12 10v5 M12 18v.5', check: 'M5 12l5 5 9-10'
+}).forEach(([k, d]) => { if (!ICONS[k]) ICONS[k] = d; });
+const VID_KINDS = [['explain', 'Explainers'], ['walk', 'Walkthroughs'], ['fix', 'Fix-it videos']];
+const VID_KIND1 = { explain: 'Explainer', walk: 'Walkthrough', fix: 'Fix-it video' };
+const VID_AREA = () => Object.assign({}, XV.areas);
+const vS = () => { if (!S.vid) S.vid = { cur: '', kind: 'explain', area: 'all', cc: true, voice: false, speed: 1, watched: {} }; if (!S.vid.watched) S.vid.watched = {}; return S.vid; };
+
+// ---------- the list ----------
+// Explainers: nodes id: [x, y, label, sub, icon]; beats: c caption, s nodes to show, a arrows [from, to], h highlight, ok / bad marks.
+const VID_CACHE = {};
+const vidExtra = [];   // other kinds of fix-it video register here: (scope) => [videos]
+const vScope = () => XV.scope ? XV.scope() : 'all';
+function vidList() {
+  const c = vScope(); const key = c + ':' + (CTRY().key || ''); if (VID_CACHE[key]) return VID_CACHE[key];
+  const inScope = x => !x.scope || x.scope === c || c === 'all';
+  VID_CACHE[key] = XV.explainers().filter(inScope).map(x => ({ id: 'x:' + x.id, kind: 'explain', title: x.title, area: x.area, level: x.level, desc: x.desc, x }))
+    .concat(XV.walks().filter(inScope).map(w => ({ id: 'w:' + w.id, kind: 'walk', title: w.title, area: w.area, level: w.level, desc: w.desc, w })))
+    .concat(XV.tickets().filter(inScope).map(t => ({ id: 'f:' + t.id, kind: 'fix', title: t.title, area: t.area, level: t.level, desc: t.ticket, t })))
+    .concat(...vidExtra.map(f => f(c)));
+  return VID_CACHE[key];
+}
+const vList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const vPath = s => String(s).replace(/\s+>\s+/g, ', then ');
+const vStrip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const vFixSteps = t => sentences(vPath(loc(t.fix.portal)));
+const vidById = id => vidList().find(v => v.id === id);
+
+// ---------- beats ----------
+const capDur = s => Math.min(14, Math.max(2.8, 1.3 + String(s).length / 15));
+const sentences = s => String(s).replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=["A-Z0-9])/).filter(Boolean);
+function vidTimeline(beats) { let t = 0; beats.forEach(b => { b.dur = b.dur || capDur(b.cap); b.t0 = t; t += b.dur; }); return t; }
+const vClone = f => JSON.parse(JSON.stringify(f));
+// A walkthrough adapter W gives: title, brief, portal {name, url, short}, crumb, secs, dot, verb, def, rec, steps(), fields(sec, f), review(f), created(f), tests(f).
+function vidWalk(W) {
+  const B = []; let f = vClone(W.def); const rec = W.rec;
+  B.push({ k: 'title', chap: 'The brief', cap: loc(W.title) + ': a walkthrough in the ' + W.portal.short + '.', dur: 4 });
+  sentences(loc(W.brief)).forEach((s, i) => B.push({ k: 'brief', cap: s, i }));
+  B.push({ k: 'form', chap: 'Where it lives', sec: W.secs[0][0], f: vClone(f), cap: 'Open the ' + W.portal.short + (W.portal.url ? ' at ' + W.portal.url : '') + ', then go to ' + vPath(loc(W.crumb)) + '.' });
+  let lastSec = '';
+  W.steps().forEach(st => {
+    const first = st.sec !== lastSec; lastSec = st.sec; const sl = (W.secs.find(s => s[0] === st.sec) || ['', ''])[1];
+    const before = vClone(f); (st.keys || [st.k]).forEach(k => { f[k] = vClone(rec[k]); }); const after = vClone(f);
+    B.push({ k: 'form', chap: first ? sl : '', sec: st.sec, f: before, f2: after, focus: st.k, set: true, cap: (first ? sl + '. ' : '') + (st.issue ? st.label + ': ' + st.issue.replace(/\.$/, '') + '. ' : '') + st.set });
+    if (st.why) B.push({ k: 'form', sec: st.sec, f: after, focus: st.k, good: true, cap: st.why });
+  });
+  f = vClone(rec); const rv = W.review(f); const verb = W.verb || 'Create';
+  B.push({ k: 'review', chap: 'Review', f: vClone(f), cap: 'Review: ' + (rv.every(r => r[1]) ? 'every check passes. ' : 'the checks that matter pass. ') + vList(rv.filter(r => r[1]).slice(0, 4).map(r => r[0])) + '.' });
+  const lines = W.created(f).map(loc);
+  B.push({ k: 'create', f: vClone(f), lines, cap: 'Press ' + verb + '. ' + lines[0] + '.', dur: Math.max(capDur(lines[0]) + 1, 2 + lines.length * 0.8) });
+  (W.tests ? W.tests(f) : []).slice(0, 2).forEach((a, i) => B.push({ k: 'act', chap: i ? '' : 'Put it to the test', label: a.label, res: a.res, cap: a.label + '. ' + a.res.title + ': ' + a.res.lines.join(' ') }));
+  B.push({ k: 'end', chap: 'Your turn', cap: W.endCap || 'Now do it yourself. The screen starts from the same defaults, and the checks tell you how you are doing.', try: { a: 'vTry', id: W.id }, dur: 5 });
+  return B;
+}
+function vidFix(t) {
+  const B = []; const ev = loc(t.evidence).split('\n');
+  B.push({ k: 'title', chap: 'The ticket', cap: 'Fix it: ' + loc(t.title) + '. ' + (t.tr ? 'A troubleshooting lab case' : 'A fault ticket') + (t.provName ? ' on ' + t.provName : '') + ', at ' + t.level + ' level.', dur: 4 });
+  B.push({ k: 'ticket', cap: 'The ticket says: ' + loc(t.ticket).replace(/^"|"$/g, '') });
+  B.push({ k: 'evidence', chap: 'The evidence', lines: ev, cap: 'Before changing anything, read the evidence. Look for the error, the scope and the time.', dur: Math.max(5, 2 + ev.length * 0.9) });
+  B.push({ k: 'q', chap: 'What is wrong?', cap: loc(t.q) + ' Pause the video and choose before the answer appears.', dur: 7 });
+  B.push({ k: 'answer', cap: 'The answer: ' + loc(t.opts[t.a]).replace(/\.$/, '') + '.' });
+  sentences(loc(t.why)).forEach((s, i) => B.push({ k: 'why', chap: i ? '' : 'Why', i, cap: s }));
+  if (t.fix && t.fix.portal) vFixSteps(t).forEach((s, i) => B.push({ k: 'portal', chap: i ? '' : 'Fix it in the console', i, cap: s }));
+  const code = t.fix && t.fix.cli ? loc(t.fix.cli) : '';
+  if (code) B.push({ k: 'cli', chap: 'Or from the command line', code, cap: 'The same from the command line. You can copy it from the ticket.', dur: Math.max(6, 2.5 + code.length / 45) });
+  B.push(t.tr ? { k: 'end', chap: 'Your turn', cap: 'Now open the case in the troubleshooting lab and work through it yourself: the logs, the settings and the fix are waiting.', try: { a: 'trOpen', c: t.tr }, dur: 5 }
+    : { k: 'end', chap: 'Your turn', cap: 'Now open the ticket yourself and work through it: the evidence and the fix are waiting.', try: { a: 'vTicket', t: t.id }, dur: 5 });
+  return B;
+}
+function vidExplain(x) {
+  const B = [{ k: 'title', chap: 'Introduction', cap: loc(x.title) + '. ' + loc(x.desc), dur: 5 }];
+  let last = ''; x.beats.forEach((b, i) => { const n = (b.h || b.s || [])[0]; const ch = n && x.nodes[n] ? x.nodes[n][2] : i === 0 ? 'The idea' : ''; const chap = ch && ch !== last ? ch : ''; if (chap) last = ch; B.push({ k: 'dia', chap: i === 0 ? (chap || 'The idea') : chap, i, cap: loc(b.c) }); });
+  B.push({ k: 'end', chap: 'Next', cap: x.mods && x.mods.length ? 'To go further, read the academy module, then try a mission on the same topic.' : 'Next, try a mission on the same topic.', try: { a: 'vMod', m: (x.mods || [])[0] || '' }, dur: 5 });
+  return B;
+}
+const VID_BEATS = {};
+function vidBeats(v) { const key = CTRY().key + ':' + v.id; if (!VID_BEATS[key]) { const B = v.kind === 'walk' ? vidWalk(v.w) : v.kind === 'fix' ? vidFix(v.t) : vidExplain(v.x); vidTimeline(B); VID_BEATS[key] = B; } return VID_BEATS[key]; }
+const vidLen = v => { const B = vidBeats(v); const l = B[B.length - 1]; return l.t0 + l.dur; };
+const vClock = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function vidChapters(B) { return B.map((b, i) => [b.chap, b.t0, i]).filter(c => c[0]); }
+function vidTranscript(v) { return vidBeats(v).map(b => '[' + vClock(b.t0) + '] ' + b.cap).join('\n'); }
+
+// ---------- drawing a frame ----------
+// A field as the walkthrough draws it: d.type is text, sel, chk (d.on, d.l), radio or multi (d.opts [[label, on]]) or list (d.items).
+function vFieldCtl(d) {
+  if (d.type === 'chk') return `<span class="vchk ${d.on ? 'on' : ''}">${d.on ? '✓' : ''}</span> ${esc(loc(d.l || ''))}`;
+  if (d.type === 'multi') return (d.opts || []).map(o => `<span class="vopt"><span class="vchk ${o[1] ? 'on' : ''}">${o[1] ? '✓' : ''}</span> ${esc(loc(o[0]))}</span>`).join('');
+  if (d.type === 'radio') return (d.opts || []).map(o => `<span class="vopt"><span class="vrad ${o[1] ? 'on' : ''}"></span> ${esc(loc(o[0]))}</span>`).join('');
+  if (d.type === 'list') return (d.items || []).length ? d.items.map(x => `<span class="vopt vli">${esc(loc(x))}</span>`).join('') : `<span class="muted">${esc(d.none || 'None')}</span>`;
+  if (d.type === 'sel') return `<span class="vsel">${esc(loc(d.text) || 'Not set')}<i>▾</i></span>`;
+  return `<span class="vtxt"><span class="vv">${esc(String(loc(d.text) == null ? '' : loc(d.text)))}</span><i class="vcaret"></i></span>`;
+}
+function vDrawWalk(b, v) {
+  const W = v.w; const top = `<div class="vs-top"><span class="pdot ${esc(W.dot || '')}"></span><b>${esc(W.portal.name)}</b><span class="vs-url">${esc(W.portal.url || '')}</span></div><div class="vs-crumb">${esc(loc(W.crumb))}</div>`;
+  if (b.k === 'title' || b.k === 'brief') {
+    const bs = sentences(loc(W.brief));
+    return top + `<div class="vs-card vs-briefcard"><small>${esc(VID_KIND1.walk)} · ${esc(XV.areas[W.area] || '')}</small><h2>${esc(loc(W.title))}</h2>${b.k === 'brief' ? `<p>${bs.map((s, i) => `<span class="${i === b.i ? 'on' : i < b.i ? 'past' : ''}">${esc(s)} </span>`).join('')}</p>` : `<p class="muted">${esc(W.portal.name)}</p>`}</div>`;
+  }
+  if (b.k === 'act') return top + `<div class="vs-body"><div class="vs-form"><h3>${esc(W.done || 'Created')}</h3><p class="muted">${esc(b.label)}</p><div class="simres ${b.res.lvl}"><div class="bhead"><h3 style="margin:0">${esc(b.res.title)}</h3><span class="pill ${b.res.lvl}">${b.res.lvl === 'ok' ? 'Passed' : b.res.lvl === 'warn' ? 'Passed with risks' : 'Failed'}</span></div><ul class="log">${b.res.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div></div>${vSide(W, b.f || W.rec)}</div>`;
+  if (b.k === 'end') return top + vEndCard(b);
+  const f = b.f2 && VP.sub ? b.f2 : b.f;
+  if (b.k === 'review' || b.k === 'create') {
+    const lines = b.k === 'create' ? `<ul class="vs-log">${b.lines.map((l, i) => `<li data-i="${i}" class="${i === 0 ? 'show' : ''}">${esc(l)}</li>`).join('')}</ul>` : '';
+    const rv = W.review(f);
+    return top + `<div class="vs-body"><div class="vs-form"><h3>${esc(W.secs[W.secs.length - 1][1])}</h3><div class="status ${rv.every(r => r[1]) ? 'ok' : 'warn'}">${rv.every(r => r[1]) ? 'All checks pass.' : 'The checks that matter pass.'}</div>${b.k === 'review' ? `<ul class="checks">${rv.slice(0, 8).map(r => `<li class="${r[1] ? '' : 'warn'}">${r[1] ? '✓' : '!'} ${esc(r[0])}</li>`).join('')}</ul>` : lines}<div class="vs-btnrow"><span class="vs-btn primary" data-tgt="1">${esc(W.verb || 'Create')}</span></div></div>${vSide(W, f)}</div>`;
+  }
+  const fields = W.fields(b.sec, f);
+  return top + `<div class="vs-body"><nav class="vs-nav">${W.secs.map(([id, l]) => `<span class="${id === b.sec ? 'on' : ''}">${esc(l)}</span>`).join('')}</nav>
+    <div class="vs-form" id="vsform"><h3>${esc((W.secs.find(s => s[0] === b.sec) || ['', ''])[1])}</h3>${fields.map(d => { const on = d.k === b.focus; return `<div class="vf ${on ? 'on' : ''} ${on && b.good ? 'good' : ''} ${d.issue ? d.issue.lvl : ''}" data-k="${esc(d.k)}"><span class="vl">${esc(vStrip(d.label))}</span><span class="vctl">${vFieldCtl(d)}</span>${d.issue ? `<span class="vmsg ${d.issue.lvl}">${d.issue.lvl === 'bad' ? '✕' : '!'} ${esc(d.issue.msg)}</span>` : ''}</div>`; }).join('')}</div>${vSide(W, f)}</div>`;
+}
+function vSide(W, f) { const rv = W.review(f); return `<aside class="vs-side"><h4>${esc(W.ruleTitle || 'Checks')}</h4><ul>${rv.slice(0, 7).map(([n, ok]) => `<li class="${ok ? 'ok' : 'no'}">${esc(n)}</li>`).join('')}</ul></aside>`; }
+function vEndCard(b) {
+  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${esc(t.id)}">${icon('play')} Try it yourself</button>` : t.a === 'trOpen' ? `<button class="b primary" data-a="trOpen" data-c="${esc(t.c)}">${icon('play')} Open the case</button>` : t.a === 'vTicket' ? `<button class="b primary" data-a="vTicket" data-t="${esc(t.t)}">${icon('play')} Open the ticket</button>` : `<button class="b primary" data-a="vMod" data-m="${esc(t.m || '')}">${icon('academy')} ${t.m ? 'Read the module' : 'Open the academy'}</button>`;
+  const nx = vNextId(); return `<div class="vs-card vs-end"><h2>Your turn</h2><p>${esc(b.cap)}</p><div class="row" style="justify-content:center">${btn}${nx ? `<button class="b" data-a="vPick" data-id="${nx}">Next video</button>` : ''}<button class="b ghost" data-a="vReplay">Watch again</button></div></div>`;
+}
+function vDrawFix(b, v) {
+  const t = v.t; const head = `<div class="vs-top"><span class="pdot fixdot"></span><b>${t.tr ? 'Troubleshooting lab case' : 'Fault ticket'}</b><span class="vs-url">${esc(t.provName || 'Troubleshooting lab')} · ${esc(t.level)}</span></div>`;
+  if (b.k === 'title' || b.k === 'ticket') return head + `<div class="vs-card"><small>${esc(VID_KIND1.fix)}</small><h2>${esc(loc(t.title))}</h2>${b.k === 'ticket' ? `<p class="vs-quote"><span class="vv" data-full="${esc(loc(t.ticket))}"></span><i class="vcaret"></i></p>` : ''}</div>`;
+  if (b.k === 'evidence') return head + `<div class="vs-term"><div class="vs-termhead">Evidence</div><pre>${b.lines.map((l, i) => `<span data-i="${i}">${esc(l)}\n</span>`).join('')}</pre></div>`;
+  if (b.k === 'q' || b.k === 'answer') return head + `<div class="vs-card vs-qcard"><h3>${esc(loc(t.q))}</h3>${t.opts.map((o, i) => `<div class="vs-qo ${b.k === 'answer' ? (i === t.a ? 'right' : 'dim') : ''}"><b>${'ABCD'[i]}</b> ${esc(loc(o))}</div>`).join('')}${b.k === 'q' ? '<div class="vs-think"><i></i></div>' : ''}</div>`;
+  if (b.k === 'why') { const ss = sentences(loc(t.why)); return head + `<div class="vs-card vs-qcard"><div class="vs-qo right"><b>✓</b> ${esc(loc(t.opts[t.a]))}</div><p class="vs-why">${ss.map((s, i) => `<span class="${i === b.i ? 'on' : i < b.i ? 'past' : ''}">${esc(s)} </span>`).join('')}</p></div>`; }
+  if (b.k === 'portal') { const ss = vFixSteps(t); return head + `<div class="vs-card"><h3>In the console</h3><ol class="vs-steps">${ss.map((s, i) => `<li class="${i === b.i ? 'on' : i < b.i ? 'past' : ''}">${esc(s)}</li>`).join('')}</ol></div>`; }
+  if (b.k === 'cli') return head + `<div class="vs-term"><div class="vs-termhead">Command line</div><pre><span class="vv" data-full="${esc(b.code)}"></span><i class="vcaret"></i></pre></div>`;
+  return head + vEndCard(b);
+}
+const VXW = 290, VXH = 110;
+const vxFit = (s, max, k) => Math.max(14, Math.min(max, Math.floor((VXW - 92) / (String(s).length * k))));
+function vArrow(n1, n2) {
+  const dx = n2[0] - n1[0], dy = n2[1] - n1[1]; const k = (hw, hh) => Math.min(hw / Math.max(Math.abs(dx), 1e-6), hh / Math.max(Math.abs(dy), 1e-6));
+  const s = k(VXW / 2 + 8, VXH / 2 + 8); const e = k(VXW / 2 + 14, VXH / 2 + 14);
+  return [n1[0] + dx * s, n1[1] + dy * s, n2[0] - dx * e, n2[1] - dy * e];
+}
+function vDrawExplain(b, v) {
+  const x = v.x;
+  if (b.k === 'title') return `<div class="vs-card vs-xtitle"><small>${esc(VID_KIND1.explain)} · ${esc(x.level)}</small><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p></div>`;
+  if (b.k === 'end') return vEndCard(b);
+  const upto = x.beats.slice(0, b.i + 1); const shown = new Set(); const arrows = []; const mark = {};
+  upto.forEach((bb, j) => { (bb.s || []).forEach(n => shown.add(n)); (bb.a || []).forEach(a => { shown.add(a[0]); shown.add(a[1]); arrows.push({ a, fresh: j === b.i }); }); (bb.ok || []).forEach(n => { mark[n] = 'ok'; shown.add(n); }); (bb.bad || []).forEach(n => { mark[n] = 'bad'; shown.add(n); }); });
+  const cur = x.beats[b.i]; const hi = new Set(cur.h || []);
+  const prev = new Set(); upto.slice(0, -1).forEach(bb => { (bb.s || []).concat(bb.ok || [], bb.bad || []).forEach(n => prev.add(n)); (bb.a || []).forEach(a => { prev.add(a[0]); prev.add(a[1]); }); });
+  const nodes = Object.entries(x.nodes).filter(([id]) => shown.has(id)).map(([id, n]) => { const fresh = !prev.has(id);
+    return `<g class="vx-node ${hi.has(id) ? 'hi' : ''} ${mark[id] || ''} ${fresh ? 'fresh' : ''}" transform="translate(${n[0] - VXW / 2} ${n[1] - VXH / 2})"><rect width="${VXW}" height="${VXH}" rx="20"/><g transform="translate(20 31) scale(2)"><path class="vx-ic" d="${ICONS[n[4]] || ''}"/></g><text x="76" y="47" class="vx-l" style="font-size:${vxFit(n[2], 25, 0.58)}px">${esc(n[2])}</text><text x="76" y="80" class="vx-s" style="font-size:${vxFit(n[3], 19, 0.52)}px">${esc(n[3])}</text></g>`; }).join('');
+  const arr = arrows.map(({ a, fresh }) => { const c = vArrow(x.nodes[a[0]], x.nodes[a[1]]); return `<line class="vx-arr ${fresh ? 'fresh' : ''}" x1="${c[0].toFixed(1)}" y1="${c[1].toFixed(1)}" x2="${c[2].toFixed(1)}" y2="${c[3].toFixed(1)}" marker-end="url(#vxm)"/>`; }).join('');
+  return `<svg class="vx" viewBox="0 0 1000 560" role="img" aria-label="${esc(x.title)}"><defs><marker id="vxm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>${arr}${nodes}</svg>`;
+}
+
+// ---------- the player ----------
+const VP = { id: '', key: '', beats: [], total: 0, t: 0, playing: false, raf: 0, last: 0, bi: -1, sub: 0, speaking: false, utter: null, drag: false, auto: false };
+function vLoad(id) {
+  const v = vidById(id); if (!v) return; const key = CTRY().key + ':' + id; if (VP.key === key && VP.beats.length) return;
+  const keepT = VP.id === id ? VP.t : 0; vStop(); VP.id = id; VP.key = key; VP.beats = vidBeats(v); VP.total = vidLen(v); VP.t = Math.min(keepT, VP.total); VP.bi = -1; VP.sub = 0;
+}
+function vStop() { VP.playing = false; cancelAnimationFrame(VP.raf); vHush(); }
+function vHush() { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { } VP.speaking = false; VP.utter = null; }
+function vVoiceFor() { try { const vs = speechSynthesis.getVoices(); const want = CTRY().key === 'us' ? 'en-US' : 'en-GB'; return vs.find(x => x.lang === want && /natural|neural|online/i.test(x.name)) || vs.find(x => x.lang === want) || vs.find(x => /^en/i.test(x.lang)) || null; } catch (e) { return null; } }
+function vSay(text) {
+  vHush(); if (!vS().voice || !('speechSynthesis' in window)) return;
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = CTRY().key === 'us' ? 'en-US' : 'en-GB'; const vv = vVoiceFor(); if (vv) u.voice = vv; u.rate = Math.min(1.6, Math.max(0.7, vS().speed)); u.onend = u.onerror = () => { if (VP.utter === u) VP.speaking = false; }; VP.utter = u; VP.speaking = true; speechSynthesis.speak(u); } catch (e) { VP.speaking = false; }
+}
+function vPlay() {
+  if (!VP.beats.length) return; if (VP.t >= VP.total - 0.05) { VP.t = 0; VP.bi = -1; }
+  VP.playing = true; VP.last = performance.now(); const b = VP.beats[vBeatAt(VP.t)]; if (b) vSay(b.cap);
+  cancelAnimationFrame(VP.raf); VP.raf = requestAnimationFrame(vTick); vUI();
+}
+function vPause() { vStop(); vUI(); }
+const vBeatAt = t => { const B = VP.beats; let i = 0; while (i < B.length - 1 && B[i + 1].t0 <= t) i++; return i; };
+function vTick(ts) {
+  if (!VP.playing) return; if (!document.getElementById('vstage')) { vStop(); return; }
+  const dt = Math.min(0.25, (ts - VP.last) / 1000) * vS().speed; VP.last = ts;
+  const b = VP.beats[VP.bi]; const end = b ? b.t0 + b.dur : VP.total;
+  let speakingNow = false; try { speakingNow = VP.speaking && speechSynthesis.speaking; } catch (e) { }
+  if (!(vS().voice && speakingNow && VP.t + dt >= end - 0.05)) VP.t += dt;
+  if (VP.t >= VP.total) { VP.t = VP.total; vDraw(); vEnded(); return; }
+  vDraw(); VP.raf = requestAnimationFrame(vTick);
+}
+function vEnded() { VP.playing = false; vHush(); const st = vS(); st.watched[VP.id] = 1; save(); vUI(); const s = document.getElementById('vstage'); if (s) s.classList.add('ended'); }
+function vDraw(force) {
+  const st = document.getElementById('vstage'); if (!st || !VP.beats.length) return; const v = vidById(VP.id);
+  const i = vBeatAt(VP.t); const b = VP.beats[i]; const prog = Math.max(0, Math.min(1, (VP.t - b.t0) / b.dur)); const sub = b.f2 && prog > 0.42 ? 1 : 0;
+  if (i !== VP.bi || sub !== VP.sub || force) {
+    const changed = i !== VP.bi; VP.bi = i; VP.sub = sub;
+    const html = v.kind === 'walk' ? vDrawWalk(b, v) : v.kind === 'fix' ? vDrawFix(b, v) : vDrawExplain(b, v);
+    const c = st.querySelector('.vs-content'); c.innerHTML = html; c.dataset.k = b.k; st.classList.toggle('atend', b.k === 'end');
+    const cap = st.querySelector('.vs-cap'); cap.textContent = b.cap; cap.hidden = !vS().cc;
+    if (changed && VP.playing && !force) vSay(b.cap);
+    if (changed && sub === 0 && b.set) { const cur = st.querySelector('.vs-cursor'); if (cur) cur.classList.remove('click'); }
+    if (sub === 1) { const cur = st.querySelector('.vs-cursor'); if (cur) { cur.classList.remove('click'); void cur.offsetWidth; cur.classList.add('click'); } }
+    vAim(st, b); if (changed) vChapUI(i);
+    if (vS().watched[VP.id] !== 1 && VP.t > VP.total * 0.9) { vS().watched[VP.id] = 1; save(); }
+  }
+  vAnim(st, b, prog);
+  const tm = document.getElementById('vtime'); if (tm) tm.textContent = vClock(VP.t) + ' / ' + vClock(VP.total);
+  const sk = document.getElementById('vseek'); if (sk && !VP.drag) { sk.value = Math.round(VP.t / VP.total * 1000); sk.style.setProperty('--pc', (VP.t / VP.total * 100).toFixed(2) + '%'); }
+}
+function vAnim(st, b, prog) {
+  const typeIt = el => { if (!el) return; const full = el.dataset.full != null ? el.dataset.full : null; if (full == null) return; const n = Math.round(full.length * Math.min(1, prog / 0.75)); if (el.textContent.length !== n) el.textContent = full.slice(0, n); };
+  if (b.k === 'ticket' || b.k === 'cli') typeIt(st.querySelector('.vs-content .vv[data-full]'));
+  if (b.k === 'evidence' || b.k === 'create') { const items = st.querySelectorAll(b.k === 'evidence' ? '.vs-term pre span' : '.vs-log li'); const n = Math.ceil(items.length * Math.min(1, prog / 0.8 + 0.01)); items.forEach((el, j) => el.classList.toggle('show', j < n)); }
+  if (b.k === 'form' && b.set && VP.sub === 1) { const el = st.querySelector('.vf.on .vtxt .vv'); if (el) { if (el.dataset.full == null) el.dataset.full = el.textContent; const p2 = Math.min(1, (prog - 0.42) / 0.35); const n = Math.round(el.dataset.full.length * p2); if (el.textContent.length !== n) el.textContent = el.dataset.full.slice(0, n); } }
+  if (b.k === 'q') { const th = st.querySelector('.vs-think i'); if (th) th.style.width = (prog * 100).toFixed(1) + '%'; }
+}
+function vAim(st, b) {
+  const cur = st.querySelector('.vs-cursor'); if (!cur) return;
+  const tgt = st.querySelector('.vf.on .vctl') || st.querySelector('[data-tgt]');
+  if (!tgt) { cur.classList.add('away'); return; }
+  const form = st.querySelector('#vsform'); const fld = st.querySelector('.vf.on');
+  if (form && fld) { const top = fld.offsetTop - form.offsetTop; if (top + fld.offsetHeight > form.scrollTop + form.clientHeight || top < form.scrollTop) form.scrollTop = Math.max(0, top - form.clientHeight / 3); }
+  const r = tgt.getBoundingClientRect(); const s = st.getBoundingClientRect();
+  cur.classList.remove('away'); cur.style.transform = `translate(${Math.round(r.left - s.left + Math.min(r.width * 0.25, 60))}px, ${Math.round(r.top - s.top + Math.min(r.height / 2, 18))}px)`;
+}
+function vSeekTo(t, quiet) { VP.t = Math.max(0, Math.min(VP.total, t)); const s = document.getElementById('vstage'); if (s) s.classList.remove('ended'); vDraw(true); if (VP.playing && !quiet && VP.beats[VP.bi]) vSay(VP.beats[VP.bi].cap); }
+function vUI() {
+  const pb = document.getElementById('vplay'); if (pb) { pb.innerHTML = icon(VP.playing ? 'pause' : 'play'); pb.setAttribute('aria-label', VP.playing ? 'Pause' : 'Play'); }
+  const st = document.getElementById('vstage'); if (st) st.classList.toggle('playing', VP.playing);
+  const cc = document.getElementById('vcc'); if (cc) cc.setAttribute('aria-pressed', String(!!vS().cc));
+  const vo = document.getElementById('vvoice'); if (vo) vo.setAttribute('aria-pressed', String(!!vS().voice));
+}
+function vChapUI(i) { document.querySelectorAll('.vchaps button').forEach(el => { const j = +el.dataset.i; const B = VP.beats; let k = j; while (k + 1 < B.length && !B[k + 1].chap) k++; el.classList.toggle('on', i >= j && i <= k); }); document.querySelectorAll('.vtrans li').forEach(el => el.classList.toggle('on', +el.dataset.i === i)); }
+function vBind() {
+  const st = document.getElementById('vstage'); if (!st) return; vLoad(vS().cur);
+  st.onkeydown = e => { if (e.key === ' ' || e.key === 'k') { e.preventDefault(); VP.playing ? vPause() : vPlay(); } else if (e.key === 'ArrowRight') { e.preventDefault(); vSeekTo(VP.t + 5); } else if (e.key === 'ArrowLeft') { e.preventDefault(); vSeekTo(VP.t - 5); } };
+  vDraw(true); vUI();
+  if (VP.auto) { VP.auto = false; vPlay(); } else if (VP.playing) { VP.last = performance.now(); cancelAnimationFrame(VP.raf); VP.raf = requestAnimationFrame(vTick); }
+}
+function vNextId() { const L = vFiltered(); const i = L.findIndex(v => v.id === VP.id); return i >= 0 && i < L.length - 1 ? L[i + 1].id : ''; }
+function vFiltered() { const st = vS(); return vidList().filter(v => v.kind === st.kind && (st.area === 'all' || v.area === st.area)); }
+
+// ---------- the view ----------
+VIEWS.videos = () => {
+  const st = vS(); const all = vidList(); if (!all.length) return '<div class="page xadd"><h1>Video tutorials</h1><p class="sub">No videos yet.</p></div>';
+  const list = vFiltered(); if (!st.cur || !vidById(st.cur)) st.cur = (list[0] || all[0]).id;
+  const v = vidById(st.cur); const B = vidBeats(v); const AN = VID_AREA();
+  const areas = [...new Set(all.filter(x => x.kind === st.kind).map(x => x.area))];
+  const watched = all.filter(x => st.watched[x.id]).length; const n = k => all.filter(x => x.kind === k).length;
+  const scopeBar = XV.scopes ? `<div class="seg" role="group" aria-label="${esc(XV.scopeLabel || 'Show')}" style="margin-bottom:12px">${XV.scopes.map(([k, l]) => `<button class="${vScope() === k ? 'on' : ''}" data-a="vScope" data-k="${k}">${esc(l)}</button>`).join('')}</div>` : '';
+  after.push(vBind);
+  return `<div class="page xadd">
+    <div class="bhead"><div><h1>Video tutorials</h1><p class="sub">${all.length} videos that play right here${XV.scopes ? ' for ' + esc((XV.scopes.find(s => s[0] === vScope()) || ['', ''])[1]) : ''}: ${n('explain')} explainers, a walkthrough of ${n('walk') === 1 ? 'the console screen' : 'every one of the ' + n('walk') + ' console screens'}, and ${n('fix')} fix-it videos for the fault tickets${vidExtra.length ? ' and troubleshooting cases' : ''}. Each has chapters, captions, a transcript and an optional voice-over read by your device.</p></div><span class="pill info">${watched} of ${all.length} watched</span></div>
+    ${scopeBar}
+    <div class="vwrap">
+      <div class="vplayer" id="vplayer">
+        <div class="vstage" id="vstage" tabindex="0" aria-label="Video: ${esc(loc(v.title))}. Press space to play or pause."><div class="vs-content"></div><div class="vs-cursor away" aria-hidden="true"></div><div class="vs-cap" aria-live="polite"></div><button class="vs-big" data-a="vToggle" aria-label="Play">${icon('play')}</button></div>
+        <div class="vctrl">
+          <button class="vbtn" id="vplay" data-a="vToggle" aria-label="Play">${icon('play')}</button>
+          <button class="vbtn" data-a="vBack" aria-label="Back 10 seconds">${icon('back')}</button>
+          <button class="vbtn" data-a="vFwd" aria-label="Forward 10 seconds">${icon('fwd')}</button>
+          <span class="vtime" id="vtime">0:00 / ${vClock(vidLen(v))}</span>
+          <div class="vbar"><input type="range" id="vseek" min="0" max="1000" step="1" value="0" aria-label="Seek">${vidChapters(B).map(c => `<i style="left:${(c[1] / vidLen(v) * 100).toFixed(2)}%"></i>`).join('')}</div>
+          <select id="vspeed" aria-label="Speed">${[0.75, 1, 1.25, 1.5].map(x => `<option value="${x}" ${+st.speed === x ? 'selected' : ''}>${x}×</option>`).join('')}</select>
+          <button class="vbtn" id="vcc" data-a="vCC" aria-pressed="${!!st.cc}" aria-label="Captions">${icon('cc')}</button>
+          <button class="vbtn" id="vvoice" data-a="vVoice" aria-pressed="${!!st.voice}" aria-label="Voice-over">${icon('vol')}</button>
+          <button class="vbtn" data-a="vFull" aria-label="Full screen">${icon('full')}</button>
+        </div>
+      </div>
+      <aside class="vside">
+        <small class="muted">${esc(VID_KIND1[v.kind])} · ${esc(AN[v.area] || '')} · ${esc(v.level)} · ${vClock(vidLen(v))}</small>
+        <h2 style="margin:4px 0 6px">${esc(loc(v.title))}</h2><p class="sub" style="margin:0 0 10px">${esc(loc(v.desc))}</p>
+        <div class="vchaps"><h3>Chapters</h3>${vidChapters(B).map(c => `<button data-a="vChap" data-i="${c[2]}"><span>${vClock(c[1])}</span> ${esc(c[0])}</button>`).join('')}</div>
+        ${'speechSynthesis' in window ? '' : '<p class="muted">Voice-over is not available in this browser: captions still work.</p>'}
+      </aside>
+    </div>
+    <details class="vtrans block"><summary>Transcript</summary><ol>${B.map((b, i) => `<li data-i="${i}"><button class="linkb" data-a="vChap" data-i="${i}">${vClock(b.t0)}</button> ${esc(b.cap)}</li>`).join('')}</ol></details>
+    <section class="block" style="margin-top:18px">
+      <div class="seg" role="group" aria-label="Kind of video">${VID_KINDS.map(([k, l]) => `<button class="${st.kind === k ? 'on' : ''}" data-a="vKind" data-k="${k}">${esc(l)} <small>${n(k)}</small></button>`).join('')}</div>
+      <div class="vchips"><button class="vchip ${st.area === 'all' ? 'on' : ''}" data-a="vArea" data-k="all">All areas</button>${areas.map(a => `<button class="vchip ${st.area === a ? 'on' : ''}" data-a="vArea" data-k="${a}">${esc(AN[a] || a)}</button>`).join('')}</div>
+      <div class="vgrid">${list.map(x => `<button class="vcard ${x.id === v.id ? 'on' : ''}" data-a="vPick" data-id="${x.id}"><span class="vthumb ${x.kind} ${x.kind === 'walk' ? 'p-' + esc(x.w.dot || '') : ''}">${icon(x.kind === 'walk' ? 'play' : x.kind === 'fix' ? 'alert' : 'videos')}<em>${vClock(vidLen(x))}</em>${st.watched[x.id] ? '<b class="vseen">✓ Watched</b>' : ''}</span><span class="vct"><b>${esc(loc(x.title))}</b><small>${esc(AN[x.area] || '')} · ${esc(x.level)}</small></span></button>`).join('')}</div>
+    </section>
+  </div>`;
+};
+// Find a video in any scope, and switch to that scope if it is not in the one showing.
+function vFind(id) {
+  let v = vidById(id); if (v || !XV.scopes || !XV.setScope) return v;
+  const keep = vScope();
+  for (const [k] of XV.scopes) { XV.setScope(k); v = vidById(id); if (v) return v; }
+  XV.setScope(keep); return null;
+}
+function vidButton(id, label) { const v = vFind(id); return v ? `<button class="b sm" data-a="vGo" data-id="${esc(id)}">${icon('play')} ${esc(label || 'Watch the video')}</button>` : ''; }
+Object.assign(ACT, {
+  vPick: el => { vS().cur = el.dataset.id; VP.auto = true; render(); const p = document.getElementById('vplayer'); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({ behavior: 'smooth' }); },
+  vGo: el => { const v = vFind(el.dataset.id); if (!v) return; const st = vS(); st.cur = v.id; st.kind = v.kind; st.area = 'all'; VP.auto = true; go('videos'); },
+  vKind: el => { const st = vS(); st.kind = el.dataset.k; st.area = 'all'; render(); },
+  vArea: el => { vS().area = el.dataset.k; render(); },
+  vScope: el => { vStop(); XV.setScope(el.dataset.k); vS().cur = ''; vS().area = 'all'; render(); },
+  vToggle: () => { VP.playing ? vPause() : vPlay(); },
+  vBack: () => vSeekTo(VP.t - 10),
+  vFwd: () => vSeekTo(VP.t + 10),
+  vChap: el => { const b = VP.beats[+el.dataset.i]; if (b) { vSeekTo(b.t0 + 0.01); if (!VP.playing) vPlay(); } },
+  vCC: () => { const st = vS(); st.cc = !st.cc; save(); const c = document.querySelector('.vs-cap'); if (c) c.hidden = !st.cc; vUI(); },
+  vVoice: () => { const st = vS(); st.voice = !st.voice; save(); if (st.voice && VP.playing && VP.beats[VP.bi]) vSay(VP.beats[VP.bi].cap); else vHush(); vUI(); toast(st.voice ? 'Voice-over on: read by your device' : 'Voice-over off'); },
+  vFull: () => { const p = document.getElementById('vplayer'); if (!p) return; try { if (document.fullscreenElement) document.exitFullscreen(); else if (p.requestFullscreen) p.requestFullscreen(); else toast('Full screen is not available here'); } catch (e) { toast('Full screen is not available here'); } },
+  vReplay: () => { vSeekTo(0); vPlay(); },
+  vTry: el => { vStop(); XV.tryWalk(el.dataset.p); },
+  vTicket: el => { vStop(); XV.openTicket(el.dataset.t); },
+  vMod: el => { vStop(); XV.openModule(el.dataset.m || ''); }
+});
+ON_CHANGE.push(el => { if (el.id === 'vseek') { VP.drag = false; vSeekTo(+el.value / 1000 * VP.total); return true; } if (el.id === 'vspeed') { vS().speed = +el.value || 1; save(); if (VP.playing && VP.beats[VP.bi]) vSay(VP.beats[VP.bi].cap); return true; } return false; });
+ON_INPUT.push(el => { if (el.id === 'vseek') { VP.drag = true; vHush(); vSeekTo(+el.value / 1000 * VP.total, true); el.style.setProperty('--pc', (+el.value / 10).toFixed(1) + '%'); return true; } return false; });
+document.addEventListener('fullscreenchange', () => { setTimeout(() => { const st = document.getElementById('vstage'); if (st) { VP.bi = -1; vDraw(true); } }, 120); });
+window.addEventListener('resize', () => { const st = document.getElementById('vstage'); if (st && VP.beats[VP.bi]) vAim(st, VP.beats[VP.bi]); });
+// ---- xhandbook.js ----
+// The handbook: a searchable reference for the day job. Shared by the 8/24 Elite labs.
+// The lab describes its handbooks through XH (see the lab's own xlab.js): one set of sections per scope,
+// each { id, t, intro, cols, rows, code } where code is the index of a column that holds a command to copy.
+// One search covers every section of the handbook and, through XH.related, the lab's own tickets and cases.
+Object.entries({
+  handbook: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16.5 16.5L21 21',
+  copy: 'M8 8h12v12H8z M4 16V4h12'
+}).forEach(([k, d]) => { if (!ICONS[k]) ICONS[k] = d; });
+const hbS = () => { if (!S.hb || typeof S.hb !== 'object') S.hb = { q: '', sec: '' }; return S.hb; };
+const hbScope = () => XH.scope ? XH.scope() : 'all';
+const hbSecs = () => XH.secs(hbScope()) || [];
+function hbMatches(q) {
+  const w = String(q || '').toLowerCase().trim(); if (!w) return null; const parts = w.split(/\s+/);
+  return hbSecs().map(s => ({ s, rows: s.rows.filter(r => { const txt = loc(r.join(' ')).toLowerCase() + ' ' + s.t.toLowerCase(); return parts.every(p => txt.includes(p)); }) })).filter(x => x.rows.length);
+}
+function hbMarkdown() {
+  const out = ['# ' + XH.docTitle(hbScope()), '', 'Checked against the official documentation on ' + XH.checked + '. Set for the ' + (CTRY().label || CTRY().name || '') + '.', ''];
+  hbSecs().forEach(s => { out.push('## ' + s.t, '', loc(s.intro), '', '| ' + s.cols.join(' | ') + ' |', '|' + s.cols.map(() => ' --- ').join('|') + '|'); s.rows.forEach(r => out.push('| ' + r.map(x => String(loc(x)).replace(/\|/g, '/')).join(' | ') + ' |')); out.push(''); });
+  return out.join('\n');
+}
+const hbCell = (c, i, s) => { const v = loc(c); if (s && s.code === i) return `<code class="hbcode">${esc(v)}</code> <button class="linkb" data-a="copy" data-c="${esc(v)}" aria-label="Copy the command">${icon('copy')} Copy</button>`; return i === 0 ? '<b>' + esc(v) + '</b>' : /^https:\/\/[^\s]+$/.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v); };
+const hbTable = (s, rows) => `<div class="scroll"><table class="hbt"><thead><tr>${s.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(s.cols[i])}">${hbCell(c, i, s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// Saving a file: inside the Claude artifact viewer the page asks for the downloads capability; opened on its own
+// (GitHub Pages, a local file) it uses a normal download link. Where neither works, the Download button is hidden.
+const xTop = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
+let xDLcap = null;
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { if (d) { xDLcap = d; if (S.tab === 'handbook') render(); } }).catch(() => { }); } catch (e) { }
+const xCanSave = name => (!!xDLcap && /\.(md|txt|json|csv)$/i.test(name)) || xTop;
+function xSave(name, text) {
+  if (xDLcap && /\.(md|txt|json|csv)$/i.test(name)) {
+    xDLcap.save({ filename: name, data: text }).then(r => { if (r && r.status === 'saved') toast('Saved ' + name); }).catch(e => {
+      const c = e && e.code; if (c === 'declined') return;
+      toast(c === 'rate_limited' ? 'A save is already waiting for you. Try again in a moment.' : 'That file could not be saved. Use Copy all.');
+    });
+    return;
+  }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('Downloading ' + name); }
+  catch (e) { copyText(text); }
+}
+function hbDownload() { xSave(XH.file(hbScope()), hbMarkdown()); }
+VIEWS.handbook = () => {
+  const H = hbS(); const c = hbScope(); const secs = hbSecs(); if (S.done && typeof S.done === 'object' && !S.done['handbook:' + c]) S.done['handbook:' + c] = 1; const q = H.q || ''; const found = hbMatches(q); const sec = secs.find(x => x.id === H.sec) || null;
+  const rel = q && XH.related ? XH.related(q) : []; const relN = rel.reduce((n, g) => n + g.items.length, 0);
+  const total = found ? found.reduce((n, x) => n + x.rows.length, 0) + relN : 0;
+  const scopeBar = XH.scopes ? `<div class="seg" role="group" aria-label="${esc(XH.scopeLabel || 'Handbook')}" style="margin-bottom:12px">${XH.scopes.map(([k, l]) => `<button class="${c === k ? 'on' : ''}" data-a="hbScope" data-k="${k}" aria-pressed="${c === k}">${esc(l)}</button>`).join('')}</div>` : '';
+  return `<div class="page xadd">
+    <div class="bhead"><div><h1>${esc(XH.title(c))}</h1><p class="sub">${esc(XH.sub(c))} Search everything at once.</p></div>
+      <div class="row">${xCanSave(XH.file(c)) ? '<button class="b sm" data-a="hbDl">Download</button>' : ''}<button class="b sm" data-a="hbCopy">${icon('copy')} Copy all</button></div></div>
+    ${scopeBar}
+    <div class="hbsearch">${icon('search')}<input id="hbQ" type="search" value="${esc(q)}" placeholder="${esc(XH.placeholder || 'Search: an error code, a command, a port, a term...')}" aria-label="Search the handbook" autocomplete="off" spellcheck="false">${q ? '<button class="b sm ghost" data-a="hbClear">Clear</button>' : ''}</div>
+    ${found ? `<p class="small muted" aria-live="polite">${total} result${total === 1 ? '' : 's'} for "${esc(q)}"</p>${found.map(x => `<section class="block"><h2>${esc(x.s.t)}</h2>${hbTable(x.s, x.rows)}</section>`).join('')}
+      ${rel.filter(g => g.items.length).map(g => `<section class="block"><h2>${esc(g.h)}</h2><div class="cards">${g.items.map(t => `<div class="card"><small class="muted">${esc(t.small || '')}</small><h3>${esc(loc(t.title))}</h3><p>${esc(loc(t.text || ''))}</p><div class="row"><button class="b sm" data-a="${esc(t.a)}" ${Object.entries(t.data || {}).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>${esc(t.btn || 'Open')}</button></div></div>`).join('')}</div></section>`).join('')}
+      ${total ? '' : '<div class="status info">Nothing found. Try fewer words, or part of a code.</div>'}`
+    : `<div class="hbnav">${secs.map(s => `<button class="${sec && sec.id === s.id ? 'on' : ''}" data-a="hbSec" data-k="${s.id}" aria-pressed="${sec && sec.id === s.id ? 'true' : 'false'}">${esc(s.t)}<small>${s.rows.length}</small></button>`).join('')}</div>
+      ${(sec ? [sec] : secs).map(s => `<section class="block" id="hb-${s.id}"><h2>${esc(s.t)}</h2><p class="sub">${esc(loc(s.intro))}</p>${hbTable(s, s.rows)}</section>`).join('')}`}
+    <p class="small muted" style="margin-top:14px">Checked against the official documentation on ${esc(XH.checked)}. Consoles and limits change: when something here and the documentation disagree, the documentation wins.</p>
+  </div>`;
+};
+Object.assign(ACT, {
+  hbSec: el => { const H = hbS(); H.sec = H.sec === el.dataset.k ? '' : el.dataset.k; render(); },
+  hbClear: () => { hbS().q = ''; render(); const i = document.getElementById('hbQ'); if (i) i.focus(); },
+  hbScope: el => { XH.setScope(el.dataset.k); hbS().sec = ''; render(); },
+  hbDl: () => hbDownload(),
+  hbCopy: () => copyText(hbMarkdown())
+});
+let hbT = null;
+ON_INPUT.push(el => { if (el.id === 'hbQ') { hbS().q = el.value; clearTimeout(hbT); hbT = setTimeout(render, 180); return true; } return false; });
+// ---- xtrouble.js ----
+// The troubleshooting lab: real faults on a simulated estate. Shared by the 8/24 Elite labs. Each case has the user's
+// ticket and the evidence an engineer would find: logs, the console's settings, rules and tables, who has access,
+// command output, and an error lookup built from the handbook. Find the evidence, name the cause, then choose the
+// fixes and let the estate prove them. Nothing connects to a real service.
+// The lab describes its estate through XT (see the lab's own xlab.js): env, logs, fill, def, cases, where and the scope.
+Object.entries({
+  doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  folder: 'M3 6h6l2 2h10v11H3z',
+  wrench: 'M15 4a5 5 0 0 0-4.6 7L4 17.4 6.6 20l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z',
+  trouble: 'M15 4a5 5 0 0 0-4.6 7L4 17.4 6.6 20l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z',
+  pin: 'M12 17v5M8 3h8l-1 6 3 3H6l3-3z',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
+  handbook: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6',
+  table: 'M3 5h18v14H3z M3 10h18 M9 10v9',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16.5 16.5L21 21',
+  network: 'M12 3v6 M5 15v-3h14v3 M3 15h4v6H3z M10 15h4v6h-4z M17 15h4v6h-4z M9 3h6v6H9z',
+  key: 'M14 4a6 6 0 1 0 1.7 11.7L18 18h2v2h2v-3l-4.3-4.3A6 6 0 0 0 14 4z M15 8h.01',
+  cli: 'M3 5h18v14H3z M7 10l3 2-3 2 M12 15h5',
+  cloud: 'M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.3 9.3 4.4 4.4 0 0 0 7 18z',
+  check: 'M5 12l5 5 9-10',
+  play: 'M8 5l11 7-11 7z'
+}).forEach(([k, d]) => { if (!ICONS[k]) ICONS[k] = d; });
+const trbTools = c => XT.tools ? XT.tools(c) : [['logs', 'Logs', 'doc'], ['res', XT.env[c].res, 'cloud'], ['net', XT.env[c].net, 'network'], ['acc', XT.env[c].acc, 'key'], ['shell', XT.env[c].shell, 'cli'], ['codes', 'Error lookup', 'search']];
+const trbCode = (title, code) => code ? `<div class="codehead"><b>${esc(title)}</b><button class="b sm" data-a="copy" data-c="${esc(code)}">${icon('copy')} Copy</button></div><pre>${esc(code)}</pre>` : '';
+const TRB_FIRST = ['Read the whole error, and note the time, the resource and the identity in it.', 'Check whether the platform itself has a problem before you change anything.', 'Find the log that recorded the failure, and the line that explains it, not only the line that says it failed.', 'Compare what is set with what should be set: the setting, the rule, the role or the route.', 'Change one thing, then prove it worked with the same evidence that showed the fault.'];
+// ---------- reading a case ----------
+const TRB_PARSED = {};
+function trbParse(s) {
+  if (!TRB_PARSED[s]) TRB_PARSED[s] = String(s).replace(/^\n+|\n+$/g, '').split('\n').filter(Boolean).map(l => { const m = l.match(/^([^|]*)\|([^|]*)\|(.*)$/); return m ? { t: m[1], f: m[2], x: m[3] } : { t: '', f: l.indexOf('!') === 0 ? '!' : '', x: l.replace(/^!/, '') }; });
+  return TRB_PARSED[s];
+}
+const trbFixed = st => st.fx === 'ok';
+const trbLogKeys = c => XT.logs[c.track].map(x => x[0]).concat(Object.keys(c.logs || {}).filter(k => !XT.logs[c.track].some(x => x[0] === k)));
+const trbLogMeta = (c, k) => { const m = XT.logs[c.track].find(x => x[0] === k) || (c.logMeta || {})[k] || [k, k, '']; return { name: m[1], dir: m[2] }; };
+function trbLogLines(c, st, k) {
+  const base = trbParse((c.logs || {})[k] || (XT.fill[c.track] || {})[k] || '').map((l, i) => Object.assign({}, l, { id: 'L:' + k + ':' + i }));
+  if (!trbFixed(st) || !c.done || !c.done.logs || !c.done.logs[k]) return base;
+  return base.concat(trbParse(c.done.logs[k]).map((l, i) => Object.assign({}, l, { id: 'L:' + k + ':n' + i, nw: true })));
+}
+const trbSev = f => f.indexOf('e') >= 0 ? 'e' : f.indexOf('w') >= 0 ? 'w' : '';
+function trbResRows(c, st) {
+  const done = trbFixed(st) && c.done && c.done.res || {};
+  return c.res.rows.map((r, i) => ({ i, sec: r[0], l: r[1], v: done[i] != null ? done[i] : r[2], ch: done[i] != null }));
+}
+// Tables (network rules, routes, role assignments) and documents (policies). A fix can replace a table by its title.
+const trbRowKey = r => JSON.stringify(r.slice(0, -1).concat(r[r.length - 1] === '!' ? [] : [r[r.length - 1]]));
+function trbTables(c, st, kind) {
+  const base = c[kind] || (XT.def[c.track] || {})[kind] || [];
+  const done = trbFixed(st) && c.done && c.done[kind];
+  if (!done) return base.map(t => ({ t, ch: {} }));
+  const out = base.map(t => { const n = done.find(d => d.t === t.t); if (!n) return { t, ch: {} }; const old = new Set((t.rows || []).map(trbRowKey)); const ch = {}; (n.rows || []).forEach((r, i) => { if (!old.has(trbRowKey(r))) ch[i] = true; }); return { t: n, ch, docCh: n.doc && n.doc !== t.doc }; });
+  done.filter(d => !base.some(t => t.t === d.t)).forEach(d => out.push({ t: d, ch: Object.fromEntries((d.rows || []).map((r, i) => [i, true])), docCh: !!d.doc }));
+  return out;
+}
+const trbDocLines = d => String(loc(d.doc)).split('\n').map(l => ({ clue: l.indexOf('!') === 0, x: l.replace(/^!/, '') }));
+function trbShell(c, st) {
+  const list = (c.shell || []).concat(((XT.def[c.track] || {}).shell || [])); const done = trbFixed(st) && c.done && c.done.shell || {};
+  return list.map((s, i) => ({ i, cmd: s.cmd, out: done[i] != null ? done[i] : s.out, ch: done[i] != null }));
+}
+const trbOutLines = s => String(loc(s.out)).split('\n').map(l => ({ clue: l.indexOf('!') === 0, x: l.replace(/^!/, '') }));
+function trbClues(c) {
+  const ids = []; const st = { fx: '' };
+  trbLogKeys(c).forEach(k => trbLogLines(c, st, k).forEach(l => { if (l.f.indexOf('!') >= 0) ids.push(l.id); }));
+  c.res.rows.forEach((r, i) => { if (r[3] === '!') ids.push('S:' + i); });
+  ['net', 'acc'].forEach(kind => trbTables(c, st, kind).forEach(({ t }, ti) => { const p = kind === 'net' ? 'N' : 'A'; if (t.doc) trbDocLines(t).forEach((l, li) => { if (l.clue) ids.push(p + ':' + ti + ':' + li); }); else (t.rows || []).forEach((r, ri) => { if (r[r.length - 1] === '!') ids.push(p + ':' + ti + ':' + ri); }); }));
+  trbShell(c, st).forEach(s => trbOutLines(s).forEach((l, li) => { if (l.clue) ids.push('X:' + s.i + ':' + li); }));
+  return ids;
+}
+const trbNeeds = c => c.fix.map((f, i) => i).filter(i => c.fix[i][1] === 'need');
+function trbCheckFix(c, picks) {
+  const bad = picks.filter(i => c.fix[i] && c.fix[i][1] === 'no'); const miss = trbNeeds(c).filter(i => !picks.includes(i));
+  return { ok: !bad.length && !miss.length, bad, miss, msg: bad.length ? '' : miss.length ? c.fix[miss[0]][4] : '' };
+}
+// The error lookup searches the handbook's error table for this cloud, so the two always agree.
+const trbErrRows = c => ((XH.secs(c) || []).find(s => s.id === 'errors') || { rows: [] }).rows;
+const trbErrKey = r => String(r[0]).split(/[\s:(]/)[0];
+function trbLookup(c, q) {
+  q = String(q || '').trim().toLowerCase(); if (!q) return null; if (q.length < 3) return { err: 'Type at least three characters of the code or message.' };
+  return { rows: trbErrRows(c).filter(r => loc(r[0]).toLowerCase().includes(q) || (q.length >= 5 && loc(r[1]).toLowerCase().includes(q))) };
+}
+const trbCodesIn = (c, txt) => { const t = String(loc(txt)); return [...new Set(trbErrRows(c).map(trbErrKey).filter(k => k.length >= 6 && t.indexOf(k) >= 0))]; };
+
+// ---------- state ----------
+const trbScope = () => XT.scope();
+const TRB_LIST = () => XT.cases.filter(c => c.track === trbScope());
+function trbS() {
+  if (!S.trb || typeof S.trb !== 'object') S.trb = {};
+  const I = S.trb; if (!I.c || typeof I.c !== 'object') I.c = {}; if (!I.fresh || typeof I.fresh !== 'object') I.fresh = {};
+  if (!I.cur || typeof I.cur !== 'object') I.cur = {};
+  const L = TRB_LIST(); if (L.length && !L.some(c => c.id === I.cur[trbScope()])) I.cur[trbScope()] = L[0].id;
+  if (!trbTools(trbScope()).some(t => t[0] === I.tool)) I.tool = 'logs';
+  return I;
+}
+const trbCase = id => XT.cases.find(c => c.id === (id || trbS().cur[trbScope()])) || TRB_LIST()[0];
+function trbCS(id) { const I = trbS(); if (!I.c[id] || typeof I.c[id] !== 'object') I.c[id] = { ev: '', dx: null, dxOk: false, pick: [], fx: '', res: null, tries: 0, done: false }; if (!Array.isArray(I.c[id].pick)) I.c[id].pick = []; return I.c[id]; }
+const trbDoneId = id => { const st = S.trb && S.trb.c && S.trb.c[id]; return !!(st && st.done); };
+const trbDoneCount = c => XT.cases.filter(x => x.track === (c || trbScope()) && trbDoneId(x.id)).length;
+function trbGoCase(id) { const I = trbS(); const c = XT.cases.find(x => x.id === id); if (!c) return; I.cur[c.track] = c.id; I.sel = ''; I.msg = null; I.q = ''; I.log = c.first || XT.logs[c.track][0][0]; I.sh = 0; I.code = ''; }
+function trbCheckDone(c) {
+  const st = trbCS(c.id);
+  if (st.ev && st.dxOk && st.fx === 'ok' && !st.done) { st.done = true; trbS().fresh[c.id] = true; setTimeout(() => toast('Case closed: ' + loc(c.title)), 60); }
+}
+// Load the full answer (for "Show the solution", and for missions).
+function trbSolveCase(id, quiet) {
+  const c = XT.cases.find(x => x.id === id); if (!c) return; const I = trbS(); const cl = trbClues(c)[0];
+  I.c[c.id] = { ev: cl, dx: c.a, dxOk: true, pick: trbNeeds(c), fx: 'ok', res: trbCheckFix(c, trbNeeds(c)), tries: 0, done: true, shown: !quiet };
+  I.fresh[c.id] = true;
+  if (I.cur[c.track] === c.id) { I.sel = cl; I.msg = null; trbShowId(c, cl); }
+}
+function trbResetCase(id) { const I = trbS(); delete I.c[id]; delete I.fresh[id]; const c = XT.cases.find(x => x.id === id); if (c && I.cur[c.track] === id) { I.sel = ''; I.msg = null; I.q = ''; } }
+// Open the tool that holds a piece of evidence.
+function trbShowId(c, id) {
+  const I = trbS(); const t = id.slice(0, 1);
+  if (t === 'L') { I.tool = 'logs'; I.log = id.slice(2, id.lastIndexOf(':')); } else if (t === 'S') I.tool = 'res'; else if (t === 'N') I.tool = 'net'; else if (t === 'A') I.tool = 'acc'; else if (t === 'X') { I.tool = 'shell'; I.sh = +id.split(':')[1]; }
+}
+
+// ---------- views ----------
+const trbHi = (x, q) => { x = loc(x); if (!q) return esc(x); const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); return x.split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join(''); };
+function trbLogsView(c, st, I) {
+  const keys = trbLogKeys(c); if (!keys.includes(I.log)) I.log = keys[0];
+  const k = I.log, M = trbLogMeta(c, k); const all = trbLogLines(c, st, k); const q = (I.q || '').trim();
+  const lines = all.filter(l => (!I.err || trbSev(l.f)) && (!q || loc(l.x).toLowerCase().indexOf(q.toLowerCase()) >= 0));
+  after.push(() => { const box = document.querySelector('.trb-files'), on = box && box.querySelector('.on'); if (box && on && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, on.offsetLeft - box.offsetLeft - 12); });
+  return `<div class="trb-logs"><nav class="trb-files" aria-label="Logs">${keys.map(x => { const L = trbLogLines(c, st, x); const m = trbLogMeta(c, x); const errs = L.filter(l => trbSev(l.f) === 'e').length; return `<button class="${x === k ? 'on' : ''}" data-a="trbLog" data-k="${esc(x)}" aria-pressed="${x === k}">${icon('doc')}<b>${esc(loc(m.name))}</b><small>${L.length} line${L.length === 1 ? '' : 's'}${errs ? ', ' + errs + ' error' + (errs === 1 ? '' : 's') : ''}</small></button>`; }).join('')}</nav>
+    <div class="trb-cm"><div class="trb-cmbar"><b>${esc(loc(M.name))}</b><span>${esc(loc(M.dir))}</span></div>
+      <div class="trb-find"><label class="trb-q">${icon('search')}<input id="trbQ" type="search" value="${esc(I.q || '')}" placeholder="Find in this log: a name, a code, Failed, 403" aria-label="Find in this log" autocomplete="off"></label>
+        <button class="b sm ${I.err ? 'on' : ''}" data-a="trbErr" aria-pressed="${!!I.err}">Errors and warnings only</button><span class="muted small">${lines.length} of ${all.length} lines</span></div>
+      <div class="trb-grid" role="table" aria-label="Log lines"><div class="trb-gh" role="row"><span>Time</span><span>Event</span></div>
+        ${lines.map(l => { const sv = trbSev(l.f); return `<button role="row" class="trb-gr ${sv ? 'sev-' + sv : ''} ${I.sel === l.id ? 'on' : ''} ${l.nw ? 'nw' : ''}" data-a="trbSel" data-id="${esc(l.id)}"><span class="trb-d">${esc(l.t || '')}</span><span class="trb-t">${l.nw ? '<i class="pill info">new</i> ' : ''}${trbHi(l.x, q)}</span></button>`; }).join('') || '<p class="muted" style="padding:10px">No lines match.</p>'}</div></div></div>`;
+}
+function trbResView(c, st, I) {
+  const rows = trbResRows(c, st); const secs = [...new Set(rows.map(r => r.sec))]; const E = XT.env[c.track];
+  return `<div class="trb-int"><div class="trb-intop"><span class="pdot ${E.dot}"></span><b>${esc(E.res)}</b><span class="mono">${esc(E.host)}</span></div>
+    <div class="trb-crumb">${esc(loc(c.res.path)).replace(/ &gt; /g, ' &gt; ')}</div><h3>${esc(loc(c.res.t))} <small class="muted">${esc(loc(c.res.ty))}</small></h3>
+    ${secs.map(s => `<h4>${esc(loc(s))}</h4><div class="trb-kv">${rows.filter(r => r.sec === s).map(r => `<button class="trb-kr ${I.sel === 'S:' + r.i ? 'on' : ''} ${r.ch ? 'ch' : ''}" data-a="trbSel" data-id="S:${r.i}"><span>${esc(loc(r.l))}</span><span>${r.ch ? '<i class="pill ok">changed</i> ' : ''}${esc(loc(r.v))}</span></button>`).join('')}</div>`).join('')}</div>`;
+}
+function trbTablesView(c, st, I, kind) {
+  const p = kind === 'net' ? 'N' : 'A';
+  return `<div class="trb-tbls">${trbTables(c, st, kind).map(({ t, ch, docCh }, ti) => t.doc
+    ? `<div class="trb-tb"><div class="trb-tbh">${icon('doc')}<b>${esc(loc(t.t))}</b>${docCh ? '<i class="pill ok">changed</i>' : ''}</div><div class="trb-doc" role="list">${trbDocLines(t).map((l, li) => `<button role="listitem" class="trb-dl ${I.sel === p + ':' + ti + ':' + li ? 'on' : ''}" data-a="trbSel" data-id="${p}:${ti}:${li}">${esc(l.x) || '&nbsp;'}</button>`).join('')}</div></div>`
+    : `<div class="trb-tb"><div class="trb-tbh">${icon('table')}<b>${esc(loc(t.t))}</b></div><div class="scroll"><table class="trb-rt"><thead><tr>${t.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, ri) => { const cells = r.slice(0, t.cols.length); return `<tr class="${I.sel === p + ':' + ti + ':' + ri ? 'on' : ''} ${ch[ri] ? 'ch' : ''}" data-a="trbSel" data-id="${p}:${ti}:${ri}" tabindex="0" role="button">${cells.map((x, ci) => `<td data-l="${esc(t.cols[ci])}">${ci === 0 && ch[ri] ? '<i class="pill ok">new</i> ' : ''}${esc(loc(x))}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div></div>`).join('')}</div>`;
+}
+function trbShellView(c, st, I) {
+  const list = trbShell(c, st); if (!list[I.sh]) I.sh = 0; const s = list[I.sh]; const E = XT.env[c.track];
+  return `<div class="trb-shell"><p class="small muted">Commands the team ran while looking into the ticket. Choose one to see its output, then select a line.</p>
+    <div class="trb-cmds">${list.map(x => `<button class="${x.i === I.sh ? 'on' : ''}" data-a="trbSh" data-i="${x.i}" aria-pressed="${x.i === I.sh}">${icon('cli')}<span class="mono">${esc(loc(x.cmd))}</span>${x.ch ? '<i class="pill ok">new output</i>' : ''}</button>`).join('')}</div>
+    <div class="trb-term"><div class="trb-prompt"><span>${esc(E.prompt)}</span> ${esc(loc(s.cmd))}</div>${trbOutLines(s).map((l, li) => `<button class="trb-ol ${I.sel === 'X:' + s.i + ':' + li ? 'on' : ''}" data-a="trbSel" data-id="X:${s.i}:${li}">${esc(l.x) || '&nbsp;'}</button>`).join('')}</div></div>`;
+}
+function trbCodesView(c, st, I) {
+  const r = trbLookup(c.track, I.code); const quick = [...new Set((c.codes || []).concat(trbErrRows(c.track).slice(0, 4).map(trbErrKey)))].slice(0, 6);
+  return `<div class="trb-codes"><label class="trb-q big">${icon('search')}<input id="trbCode" value="${esc(I.code || '')}" placeholder="A code or a word from the message" aria-label="Error code or message" autocomplete="off"></label>
+    <div class="row">${quick.map(q => `<button class="b sm" data-a="trbCodeGo" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+    ${r ? r.err ? `<p class="muted">${esc(r.err)}</p>` : r.rows.length ? r.rows.map(x => `<div class="trb-res"><h3 class="mono">${esc(loc(x[0]))}</h3><p>${esc(loc(x[1]))}</p><p><b>First thing to try.</b> ${esc(loc(x[2]))}</p></div>`).join('') : '<p class="muted">Not in this list. Search the documentation for the exact code, and read the whole message: it usually names the policy, the permission or the resource.</p>'
+      : `<p class="muted">The codes ${esc(XT.name(c.track))} engineers meet most, from the handbook. Type part of a code or a message.</p>`}</div>`;
+}
+// The bottom pane: whatever is selected, in full, with the button to mark it as the evidence.
+function trbDetail(c, st, I) {
+  const id = I.sel || ''; if (!id) return `<div class="trb-det muted">Select a log line, a setting, a rule, a role or a line of command output to see it in full here.</div>`;
+  const t = id.slice(0, 1); const parts = id.split(':'); let body = '', txt = '';
+  if (t === 'L') { const k = id.slice(2, id.lastIndexOf(':')); const l = trbLogLines(c, st, k).find(x => x.id === id); if (!l) return ''; txt = loc(l.x); body = `<pre class="trb-full">${esc(txt)}</pre><p class="small muted">${esc(loc(trbLogMeta(c, k).name))}${l.t ? ', ' + esc(l.t) : ''}</p>`; }
+  else if (t === 'S') { const r = trbResRows(c, st).find(x => x.i === +parts[1]); if (!r) return ''; txt = loc(r.v); body = `<p class="small muted">${esc(loc(r.sec))}</p><p><b>${esc(loc(r.l))}</b></p><pre class="trb-full">${esc(txt)}</pre>`; }
+  else if (t === 'N' || t === 'A') { const T = trbTables(c, st, t === 'N' ? 'net' : 'acc')[+parts[1]]; if (!T) return ''; const tb = T.t;
+    if (tb.doc) { const l = trbDocLines(tb)[+parts[2]]; if (!l) return ''; txt = l.x; body = `<p class="small muted">${esc(loc(tb.t))}, line ${+parts[2] + 1}</p><pre class="trb-full">${esc(trbDocLines(tb).map(x => x.x).join('\n'))}</pre><p><b>Selected:</b> <span class="mono">${esc(l.x.trim())}</span></p>`; }
+    else { const r = tb.rows[+parts[2]]; if (!r) return ''; txt = r.slice(0, tb.cols.length).join(' '); body = `<p class="small muted">${esc(loc(tb.t))}</p><div class="trb-kv">${tb.cols.map((h, i) => `<div class="trb-kr"><span>${esc(h)}</span><span>${esc(loc(r[i]))}</span></div>`).join('')}</div>`; } }
+  else if (t === 'X') { const s = trbShell(c, st)[+parts[1]]; if (!s) return ''; const l = trbOutLines(s)[+parts[2]]; if (!l) return ''; txt = l.x; body = `<p class="small muted mono">${esc(loc(s.cmd))}</p><pre class="trb-full">${esc(l.x)}</pre>`; }
+  const codes = trbCodesIn(c.track, txt); const found = st.ev === id; const m = I.msg;
+  return `<div class="trb-det">${body}${codes.length ? `<div class="row">${codes.map(x => `<button class="b sm" data-a="trbCodeGo" data-v="${esc(x)}">${icon('search')} Look up ${esc(x)}</button>`).join('')}</div>` : ''}
+    <div class="row" style="margin-top:8px">${found ? `<span class="pill ok">${icon('check')} Evidence found</span>` : st.ev ? '' : `<button class="b primary sm" data-a="trbPin">${icon('pin')} This explains the fault</button>`}</div>
+    ${m && !found ? `<p class="why no">${esc(m)}</p>` : ''}</div>`;
+}
+function trbEvLabel(c, st, id) {
+  const t = id.slice(0, 1); const parts = id.split(':');
+  if (t === 'L') { const k = id.slice(2, id.lastIndexOf(':')); const l = trbLogLines(c, st, k).find(x => x.id === id); return loc(trbLogMeta(c, k).name) + ': ' + (l ? (l.t ? l.t + '  ' : '') + loc(l.x) : ''); }
+  if (t === 'S') { const r = c.res.rows[+parts[1]]; return XT.env[c.track].res + ': ' + (r ? loc(r[1]) + ': ' + loc(r[2]) : ''); }
+  if (t === 'N' || t === 'A') { const T = trbTables(c, st, t === 'N' ? 'net' : 'acc')[+parts[1]]; if (!T) return ''; const tb = T.t; return loc(tb.t) + ': ' + (tb.doc ? (trbDocLines(tb)[+parts[2]] || { x: '' }).x.trim() : (tb.rows[+parts[2]] || []).slice(0, tb.cols.length).map(x => loc(x)).join(', ')); }
+  const s = trbShell(c, st)[+parts[1]]; return s ? loc(s.cmd) + ': ' + ((trbOutLines(s)[+parts[2]] || { x: '' }).x.trim()) : '';
+}
+function trbTicketCard(c, st) {
+  return `<section class="block panel trb-ticket"><div class="bhead"><div><small class="muted">${esc(c.level)} case, ${esc(XT.areaName(c.prov))}</small><h2 style="margin-top:2px">${esc(loc(c.title))}</h2></div>
+    <div class="row">${st.done ? `<span class="pill ok">${icon('check')} ${st.shown ? 'Solution shown' : 'Case closed'}</span>` : ''}<button class="b sm" data-a="trbHint">${st.hint ? 'Hide the hint' : 'Show a hint'}</button><button class="b sm ghost" data-a="trbSolve">Show the solution</button><button class="b sm ghost" data-a="trbReset">Start again</button></div></div>
+    <p class="trb-quote">${esc(loc(c.ticket))}</p><p class="small muted"><b>${esc(loc(c.who))}</b>, ${esc(loc(c.dept))}. ${esc(loc(c.brief))}</p>
+    ${st.hint ? `<p class="why"><b>Hint.</b> ${esc(loc(c.hint))}</p>` : ''}</section>`;
+}
+function trbSteps(c, st) {
+  const s = [[!!st.ev, 'Find the evidence', st.ev ? 'Found: ' + trbEvLabel(c, st, st.ev) : 'Use the toolkit below. When a log line, setting, rule, role or line of output explains the fault, select it and press "This explains the fault".'],
+    [st.dxOk, 'Name the cause', st.dxOk ? loc(c.o[c.a]) : 'Answer the question below.'], [st.fx === 'ok', 'Fix it and check', st.fx === 'ok' ? 'Fixed, and the estate proves it.' : 'Choose the fixes, then apply them. The toolkit shows what happens next.']];
+  return `<ol class="trb-steps">${s.map(([ok, h, d], i) => `<li class="${ok ? 'ok' : ''}"><span class="n">${ok ? icon('check') : i + 1}</span><span><b>${h}</b><small>${esc(d)}</small></span></li>`).join('')}</ol>`;
+}
+function trbDxView(c, st) {
+  return `<section class="block panel"><h3 style="margin-top:0">${icon('help')} 2. ${esc(loc(c.q))}</h3><div class="quiz">${c.o.map((o, i) => `<button class="qo ${st.dx === i ? (i === c.a ? 'right' : 'wrong') : ''}" data-a="trbDx" data-i="${i}" ${st.dxOk ? 'disabled' : ''}>${esc(loc(o))}</button>`).join('')}</div>
+    ${st.dx != null ? st.dxOk ? `<p class="why"><b>Correct.</b> ${esc(loc(c.why))}</p>` : `<p class="why no"><b>Not quite.</b> Look again at the evidence, then try another answer.</p>` : ''}</section>`;
+}
+function trbFixView(c, st) {
+  const locked = st.fx === 'ok'; const r = st.res;
+  return `<section class="block panel"><h3 style="margin-top:0">${icon('wrench')} 3. What will you do? <small class="muted">Choose every fix you need, and nothing that would make things worse.</small></h3>
+    <div class="trb-fix">${c.fix.map((f, i) => { const on = st.pick.includes(i); const res = r && on ? (f[1] === 'no' ? 'bad' : 'ok') : ''; return `<label class="trb-fo ${on ? 'on' : ''} ${locked || (r && r.ok === false && on) ? res : ''}"><input type="checkbox" data-trbfix="${i}" ${on ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><b>${esc(loc(f[0]))}</b> <i class="pill">${esc(loc(f[3]))}</i>${(locked && on) || (r && !r.ok && on && f[1] === 'no') ? `<small>${esc(loc(f[2]))}</small>` : ''}</span></label>`; }).join('')}</div>
+    <div class="row" style="margin-top:10px">${locked ? '' : `<button class="b primary" data-a="trbApply">${icon('play')} Apply and check</button>`}</div>
+    ${r ? r.ok ? `<p class="why"><b>Fixed.</b> The toolkit shows the proof: look for new log lines, and the settings, rules and output marked as changed.</p>` : `<p class="why no"><b>Not fixed yet.</b> ${r.bad.length ? 'At least one choice would make things worse; its reason is shown above.' : esc(loc(r.msg))}</p>` : ''}</section>`;
+}
+function trbClosed(c, st) {
+  const mods = (c.mods || []).map(m => XT.module(m)).filter(Boolean);
+  return `<section class="block panel trb-closed"><div class="bhead"><h2>${icon('check')} Case closed</h2><div class="row"><button class="b sm" data-a="vGo" data-id="f:${c.id}">${icon('play')} Watch the fix-it video</button><button class="b primary sm" data-a="trbNext">Next case</button></div></div>
+    <p class="lede" style="font-size:16px">${esc(loc(c.learn))}</p><h3>The steps, in order</h3><ol class="notes">${c.sol.map(s => `<li>${esc(loc(s))}</li>`).join('')}</ol>
+    ${trbCode(XT.cliTitle || 'On the command line', loc(c.cli))}
+    ${mods.length ? `<p class="row" style="margin-top:10px">${mods.map(m => `<button class="b sm" data-a="xMod" data-m="${esc(m.id)}">${icon('academy')} Read: ${esc(loc(m.title))}</button>`).join('')}</p>` : ''}</section>`;
+}
+// The method, the same everywhere, with this scope's places to look.
+function trbGuide(c) {
+  return `<section class="block panel trb-guide"><h2 style="margin-top:0">How to troubleshoot in ${esc(XT.name(c))}</h2>
+    <div class="two"><div><h3>Five steps, every time</h3><ol class="notes">${(XT.first || TRB_FIRST).map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <div><h3>Where to look</h3><div class="scroll"><table class="hbt"><thead><tr><th>Question</th><th>Look here</th></tr></thead><tbody>${(XT.where[c] || []).map(([q, w]) => `<tr><td data-l="Question">${esc(q)}</td><td data-l="Look here"><b>${esc(w)}</b></td></tr>`).join('')}</tbody></table></div>
+        <p class="small muted">The full lists of logs, error codes and playbooks are in the handbook. <button class="linkb" data-a="tab" data-t="handbook">Open the handbook</button></p></div></div></section>`;
+}
+VIEWS.trouble = () => {
+  const I = trbS(); const t = trbScope(); const L = TRB_LIST(); const c = trbCase(); const st = trbCS(c.id); const nd = trbDoneCount(); const E = XT.env[t];
+  const tool = I.tool; const body = { logs: trbLogsView, res: trbResView, net: (a, b, d) => trbTablesView(a, b, d, 'net'), acc: (a, b, d) => trbTablesView(a, b, d, 'acc'), shell: trbShellView, codes: trbCodesView }[tool](c, st, I);
+  return `<div class="page xadd">${XT.bar ? XT.bar() : ''}
+    <div class="bhead"><div><h1>Troubleshooting lab</h1><p class="sub">${esc(XT.intro(t))}</p></div>
+      <div class="row"><span class="pill ${nd === L.length ? 'ok' : 'info'}">${nd} of ${L.length} cases closed</span><button class="b sm ${I.guide ? 'on' : ''}" data-a="trbGuide" aria-pressed="${!!I.guide}">${icon('handbook')} How to troubleshoot</button></div></div>
+    ${XT.scopes ? `<div class="seg" role="group" aria-label="${esc(XT.scopeLabel || 'Show')}" style="margin-bottom:12px">${XT.scopes.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-a="trbScope" data-k="${k}" aria-pressed="${t === k}">${esc(l)} <small>${trbDoneCount(k)}/${XT.cases.filter(x => x.track === k).length}</small></button>`).join('')}</div>` : ''}
+    ${I.guide ? trbGuide(t) : ''}
+    <div class="trb-wrap">
+      <nav class="trb-cases panel" aria-label="Cases">${XT.levels.map(l => { const LL = L.filter(x => x.level === l); return LL.length ? `<h4>${l}</h4>` + LL.map(x => `<button class="${x.id === c.id ? 'on' : ''}" data-a="trbCase" data-c="${x.id}"><span class="tick ${trbDoneId(x.id) ? 'ok' : ''}">${trbDoneId(x.id) ? icon('check') : ''}</span><span><b>${esc(loc(x.title))}</b><small>${esc(XT.areaName(x.prov))}</small></span></button>`).join('') : ''; }).join('')}</nav>
+      <div class="trb-main">
+        <label class="trb-pick"><span class="muted small">Case</span><select id="trbPick" aria-label="Choose a case">${XT.levels.map(l => { const LL = L.filter(x => x.level === l); return LL.length ? `<optgroup label="${l}">${LL.map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${trbDoneId(x.id) ? '✓ ' : ''}${esc(loc(x.title))}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+        ${trbTicketCard(c, st)}
+        ${trbSteps(c, st)}
+        <section class="trb-kit" aria-label="The toolkit"><div class="trb-dev"><span class="trb-dots"><i></i><i></i><i></i></span><b>${icon(E.icon || 'cloud')} ${esc(loc(E.scope))}</b><span>${esc(loc(E.who))}</span></div>
+          <div class="trb-tools" role="tablist">${trbTools(t).map(([k, l, ic]) => `<button role="tab" class="${tool === k ? 'on' : ''}" aria-selected="${tool === k}" data-a="trbTool" data-t="${k}">${icon(ic)}${esc(l)}</button>`).join('')}</div>
+          <div class="trb-body">${body}</div>${tool === 'codes' ? '' : trbDetail(c, st, I)}</section>
+        <div class="two trb-work">${trbDxView(c, st)}${trbFixView(c, st)}</div>
+        ${st.done ? trbClosed(c, st) : ''}
+      </div></div></div>`;
+};
+
+// ---------- actions ----------
+let trbT = null;
+const trbSoon = () => { clearTimeout(trbT); trbT = setTimeout(render, 200); };
+Object.assign(ACT, {
+  trOpen: el => { if (typeof vStop === 'function') vStop(); const c = XT.cases.find(x => x.id === el.dataset.c); if (!c) return; if (c.track !== trbScope()) XT.setScope(c.track); trbGoCase(c.id); go('trouble'); },
+  trbScope: el => { XT.setScope(el.dataset.k); const I = trbS(); I.sel = ''; I.msg = null; render(); },
+  xMod: el => { if (typeof vStop === 'function') vStop(); XT.openModule(el.dataset.m || ''); },
+  trbCase: el => { trbGoCase(el.dataset.c); render(); const m = document.querySelector('.trb-main'); if (m && m.scrollIntoView && window.innerWidth < 900) try { m.scrollIntoView({ block: 'start' }); } catch (e) { } },
+  trbTool: el => { const I = trbS(); I.tool = el.dataset.t; render(); },
+  trbLog: el => { const I = trbS(); I.tool = 'logs'; I.log = el.dataset.k; I.sel = ''; I.msg = null; render(); },
+  trbSh: el => { const I = trbS(); I.sh = +el.dataset.i; I.sel = ''; I.msg = null; render(); },
+  trbSel: el => { const I = trbS(); I.sel = el.dataset.id; I.msg = null; render(); },
+  trbPin: () => {
+    const I = trbS(), c = trbCase(), st = trbCS(c.id); if (!I.sel) return;
+    if (trbClues(c).includes(I.sel)) { st.ev = I.sel; I.msg = null; toast('Evidence found'); trbCheckDone(c); }
+    else { st.evTries = (st.evTries || 0) + 1; const l = I.sel.indexOf('L:') === 0 ? trbLogLines(c, st, I.sel.slice(2, I.sel.lastIndexOf(':'))).find(x => x.id === I.sel) : null;
+      I.msg = (l && trbSev(l.f) === 'e' ? 'That is a symptom: it shows that something failed, not why. Look for the line, setting or rule that explains it.' : 'Not this one: it does not explain the fault.') + (st.evTries >= 2 ? ' Hint: ' + loc(c.hint) : ''); }
+    render();
+  },
+  trbDx: el => { const c = trbCase(), st = trbCS(c.id); const i = +el.dataset.i; st.dx = i; st.dxOk = i === c.a; if (st.dxOk) toast('Correct'); trbCheckDone(c); render(); },
+  trbApply: () => {
+    const c = trbCase(), st = trbCS(c.id); if (!st.pick.length) { toast('Tick at least one fix first.'); return; }
+    const r = trbCheckFix(c, st.pick); st.tries = (st.tries || 0) + 1; st.res = r; st.fx = r.ok ? 'ok' : 'fail';
+    if (r.ok) toast('Fixed: the toolkit shows the result'); trbCheckDone(c); render();
+  },
+  trbHint: () => { const st = trbCS(trbCase().id); st.hint = !st.hint; render(); },
+  trbSolve: () => { const c = trbCase(); trbSolveCase(c.id); render(); toast('The solution is filled in: read each step.'); },
+  trbReset: () => { trbResetCase(trbCase().id); render(); toast('Back to the start of this case.'); },
+  trbNext: () => { const L = TRB_LIST(); const i = L.indexOf(trbCase()); const n = L.slice(i + 1).concat(L.slice(0, i)).find(x => !trbDoneId(x.id)) || L[(i + 1) % L.length]; trbGoCase(n.id); render(); window.scrollTo({ top: 0 }); },
+  trbErr: () => { const I = trbS(); I.err = !I.err; render(); },
+  trbCodeGo: el => { const I = trbS(); I.tool = 'codes'; I.code = el.dataset.v; render(); },
+  trbGuide: () => { const I = trbS(); I.guide = !I.guide; render(); }
+});
+ON_CHANGE.push(el => {
+  if (el.dataset && el.dataset.trbfix != null) { const c = trbCase(), st = trbCS(c.id); if (st.fx === 'ok') return true; const i = +el.dataset.trbfix; st.pick = el.checked ? [...new Set(st.pick.concat([i]))].sort((a, b) => a - b) : st.pick.filter(x => x !== i); st.res = null; render(); return true; }
+  if (el.id === 'trbPick') { trbGoCase(el.value); render(); return true; }
+  return false;
+});
+ON_INPUT.push(el => { if (el.id === 'trbQ') { trbS().q = el.value; trbSoon(); return true; } if (el.id === 'trbCode') { trbS().code = el.value; trbSoon(); return true; } return false; });
+ON_KEY.push(e => { const el = e.target; if (el && el.matches && el.matches('tr[data-a="trbSel"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ACT.trbSel(el); return true; } return false; });
+
+// ---------- each case as a ticket, for the fix-it videos ----------
+function trbTicket(c) {
+  const st = { fx: '' }; const ev = trbClues(c).slice(0, 4).map(id => trbEvLabel(c, st, id));
+  const needs = trbNeeds(c).map(i => c.fix[i]);
+  return { id: c.id, track: c.track, prov: c.prov, level: c.level, title: c.title, ticket: c.ticket, evidence: ev.join('\n'), q: c.q, opts: c.o, a: c.a, why: c.why, fix: { portal: needs.map(f => f[0].replace(/\.?$/, '.') + ' ' + f[2]).join(' '), cli: c.cli }, tr: c.id };
+}
+if (typeof vidExtra !== 'undefined') vidExtra.push(c => XT.cases.filter(x => c === 'all' || x.track === c).map(x => { const t = trbTicket(x); t.provName = XT.name(x.track); return { id: 'f:' + x.id, kind: 'fix', title: x.title, area: XT.vidArea ? XT.vidArea(x) : x.prov, level: x.level, desc: x.ticket, t, scope: x.track }; }));
 // ---- start ----
 try { if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude && window.claude.hot && window.claude.hot.data || {}); } catch (e) { boot({}); }
 </script>
